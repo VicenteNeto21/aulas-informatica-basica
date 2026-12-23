@@ -5,7 +5,8 @@ Site das aulas do curso de Informática Básica, baseado na apostila Focar Lab (
 ## Como abrir
 
 - **Home:** `index.html` — apresenta as 9 aulas para selecionar. A Aula 01 está disponível; as demais estão marcadas "Em breve".
-- **Aula 01:** `aula-01.html` — Arquivos, pastas e atalhos (35 slides, com bloco de sistemas operacionais e Conhecendo o Windows 11). Use o botão **Apresentar em tela cheia**, avance com as setas do teclado ou deslizando, abra o **Índice** para pular de slide e **Imprimir** para gerar um PDF com um slide por página.
+- **Aula 01:** `aula-01.html` — Arquivos, pastas e atalhos (38 slides, com bloco de sistemas operacionais, Conhecendo o Windows 11 e mini-jogo final). Use o botão **Apresentar em tela cheia**, avance com as setas do teclado ou deslizando, abra o **Índice** para pular de slide e **Imprimir** para gerar um PDF com um slide por página.
+- **Mini-jogo (fim da Aula 01):** 6 perguntas de múltipla escolha para fixar o conteúdo. No slide da turma, escreva o nome dos até 6 alunos e marque quem faltou (fora da conta). Em cada pergunta, clique no aluno e na opção que ele escolheu (ou direto na letra ao lado do nome); o slide mostra se houve consenso ou a distribuição das respostas, revela a certa com explicação e soma o placar até o pódio final. Tudo local no navegador, sem login e sem enviar dados.
 - **Amostra do modelo:** `aula-01-amostra.html` — os 4 slides usados para aprovar o visual.
 
 Tudo funciona offline: fonte Inter (com Arial de reserva), ícones Font Awesome ficam locais em `assets/` e as ilustrações são SVG desenhados inline, sem depender de CDN.
@@ -19,6 +20,8 @@ aula-01-amostra.html    amostra do modelo aprovado
 assets/
   fontes/               Inter (woff2)
   fontawesome/          Font Awesome (CSS + webfonts)
+  img/                  imagens reais do Windows 11 e do Explorador
+  logos/                logos dos sistemas operacionais (SVG)
 ```
 
 ## Visual
