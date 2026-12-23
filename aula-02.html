@@ -263,7 +263,19 @@
   .url-partes{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;font-size:1.7cqw;font-weight:800}
   .url-partes .parte{border-radius:.9cqw;padding:1cqh 1cqw;border:2px solid var(--borda);background:#fff}
   .logo-nav{display:block;margin:0 auto;width:min(5.2cqw,100%);height:auto;max-height:13cqh;aspect-ratio:1;object-fit:contain}
+
+  /* responsividade: nada estica nem corta — altura pelo conteúdo, palco sempre 16:9 */
+  #palco:fullscreen{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));aspect-ratio:16/9;inset:0;margin:auto}
+  .grade-2,.grade-3,.grade-4{align-items:center}
+  .grade-2b,.grade-3c,.grade-4c,.atalhos{align-items:center}
+  .alerta,.dica{height:fit-content;max-height:100%;align-self:center}
+  .grade-2>.cartao,.grade-3>.cartao,.grade-4>.cartao{height:fit-content;max-height:100%;align-self:center}
+  .lista,.passos,.objetivos{max-height:100%}
+  .navg,.janela,.tela-desenho,.menu-iniciar-desenho,.teclado-casa{max-height:100%;align-self:center;width:100%}
+  .slide img,.slide svg{max-width:100%}
+  .slide>*{min-width:0}
 </style>
+</head>
 <body>
 <header class="barra">
   <div style="display:flex;align-items:center;gap:.7rem">
