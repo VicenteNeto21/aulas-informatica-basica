@@ -242,6 +242,57 @@
   .navg,.janela,.tela-desenho,.menu-iniciar-desenho,.teclado-casa{max-height:100%;align-self:center;width:100%}
   .slide img,.slide svg{max-width:100%}
   .slide>*{min-width:0}
+
+  /* revisão Vicente: controles de janela, desenhos Google/favoritos e cartões iguais */
+  .controles-janela{margin-left:auto;display:flex;gap:.45cqw;align-items:center;padding-bottom:.7cqh;flex:none}
+  .janela-topo .controles-janela{padding-bottom:0}
+  .cj{width:2.7cqw;height:3.1cqh;min-width:1.7rem;min-height:1.45rem;border:1px solid var(--borda);background:#fff;border-radius:.65cqw;position:relative;flex:none}
+  .cj.min::after{content:"";position:absolute;left:30%;right:30%;bottom:28%;height:2px;background:var(--vinho);border-radius:999px}
+  .cj.max::after{content:"";position:absolute;inset:27% 29%;border:2px solid var(--vinho);border-radius:.18cqw}
+  .cj.fechar{background:#E81123;border-color:#E81123}
+  .cj.fechar::before,.cj.fechar::after{content:"";position:absolute;left:24%;right:24%;top:calc(50% - 1px);height:2px;background:#fff;border-radius:999px}
+  .cj.fechar::before{transform:rotate(45deg)} .cj.fechar::after{transform:rotate(-45deg)}
+  .aba-fechar{width:1.55cqw;height:1.55cqw;min-width:1rem;min-height:1rem;border-radius:999px;background:var(--fundo);border:1px solid var(--borda);position:relative;flex:none}
+  .aba-fechar::before,.aba-fechar::after{content:"";position:absolute;left:27%;right:27%;top:calc(50% - 1px);height:2px;background:var(--vinho);border-radius:999px}
+  .aba-fechar::before{transform:rotate(45deg)} .aba-fechar::after{transform:rotate(-45deg)}
+  .iguais{align-items:stretch}
+  .iguais>.cartao{height:100%;display:flex;flex-direction:column;min-height:0}
+  .iguais .chip{margin-top:auto;align-self:flex-start}
+  .logo-nav{width:min(6.4cqw,100%);max-height:15cqh}
+  .busca-google-topo{display:flex;align-items:center;gap:1.1cqw;background:#fff;border:2px solid var(--borda);border-radius:999px;padding:1.25cqh 1.5cqw;font-size:1.45cqw;font-weight:800}
+  .busca-google-topo .g{font-size:2.3cqw;font-weight:900;color:#4285F4}
+  .busca-google-topo .termo{flex:1}.busca-google-topo .lupa{color:var(--magenta-forte);font-size:1.6cqw}
+  .guia-google{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0;width:100%}
+  .guia-google .navg-abas{padding-top:.8cqh}
+  .guia-busca{display:flex;align-items:center;gap:1cqw;padding:1.6cqh 1.6cqw .8cqh}
+  .guia-busca .google-mini{font-size:2.2cqw;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+  .guia-busca .campo{flex:1;display:flex;align-items:center;gap:.8cqw;border:2px solid var(--borda);border-radius:999px;padding:1.05cqh 1.2cqw;font-size:1.28cqw;font-weight:800}
+  .guia-busca .campo i{margin-left:auto;color:#4285F4}
+  .filtros-google{display:flex;gap:.65cqw;align-items:center;padding:1.1cqh 1.6cqw;border-bottom:2px solid var(--borda);flex-wrap:wrap}
+  .filtro-google{display:inline-flex;align-items:center;gap:.5cqw;border:1px solid var(--borda);background:var(--fundo);border-radius:999px;padding:.75cqh .95cqw;font-size:1.13cqw;font-weight:800;white-space:nowrap}
+  .filtro-google i{color:var(--magenta-forte)}
+  .filtro-google.ativo{background:var(--magenta);border-color:var(--magenta);color:#fff}.filtro-google.ativo i{color:#fff}
+  .guia-resultados{padding:1.5cqh 1.7cqw;display:flex;flex-direction:column;gap:1.25cqh}
+  .guia-resultado .site{font-size:1.02cqw;font-weight:700;color:rgba(74,16,40,.68)}
+  .guia-resultado .titulo-res{font-size:1.38cqw;font-weight:800;color:#1A56C4}
+  .guia-resultado .desc{font-size:1.08cqw;line-height:1.35;color:rgba(74,16,40,.8)}
+  .chamada-filtro{display:flex;gap:.7cqw;align-items:center;background:#FFF0F5;border:1px solid var(--borda);border-radius:1cqw;padding:1cqh 1.1cqw;font-size:1.12cqw;font-weight:800;color:var(--magenta-forte)}
+  .fav-item{display:inline-flex;align-items:center;gap:.5cqw;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:.65cqh .9cqw;white-space:nowrap}
+  .fav-item i{color:#F2A007}.fav-item .site-icone{color:var(--magenta-forte)}
+  .navg-fav.destaque{background:#FFF0F5;border-bottom:2px solid var(--magenta)}
+  .estrela-circulo{display:inline-flex;width:2.8cqw;height:2.8cqw;border:2px solid var(--magenta);border-radius:999px;align-items:center;justify-content:center;background:#fff;flex:none}
+  .endereco-real{display:flex;align-items:center;gap:.9cqw;background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.35cqh 1.2cqw;font-size:1.25cqw;font-weight:800}
+  .endereco-real i{color:#1B7A43}.endereco-real small{display:block;font-size:1.02cqw;color:rgba(74,16,40,.68);font-weight:700}
+  .aviso-inseguro{background:#FDECEC;border:2px solid #E8A0A0;border-radius:1.1cqw;padding:1.5cqh 1.3cqw;font-size:1.18cqw;line-height:1.4}
+  .aviso-inseguro .barra-insegura{display:flex;align-items:center;gap:.7cqw;background:#fff;border:1px solid #E8A0A0;border-radius:999px;padding:.8cqh 1cqw;font-weight:800;margin-bottom:1cqh}
+  .aviso-inseguro .barra-insegura i{color:#C62828}
+  .exemplo-busca{display:flex;gap:1cqw;align-items:flex-start;background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.45cqh 1.25cqw}
+  .exemplo-busca .icone{width:3.5cqw;height:3.5cqw;font-size:1.55cqw;border-radius:1cqw}
+  .exemplo-busca strong{font-size:1.28cqw}.exemplo-busca .lead{font-size:1.08cqw}
+  .abas-exemplo{display:flex;flex-direction:column;gap:1.25cqh}
+  .aba-exemplo{display:flex;align-items:center;gap:1cqw;background:var(--fundo);border:1px solid var(--borda);border-radius:1.1cqw;padding:1.35cqh 1.2cqw;text-align:left}
+  .aba-exemplo .icone{width:3.6cqw;height:3.6cqw;font-size:1.55cqw;border-radius:1cqw}
+  .aba-exemplo strong{font-size:1.3cqw}.aba-exemplo .lead{font-size:1.08cqw}
 </style>
 </head>
 <body>
@@ -413,7 +464,7 @@
 <section class="slide" data-titulo="Explorador de Arquivos"><p class="rotulo">Aula 01 · Explorador</p><h2 class="titulo">O programa que mostra <span style="color:var(--magenta)">tudo o que está guardado</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-folder-open"></i></span><div><strong style="font-size:1.5cqw">Ícone da pasta amarela</strong><div class="lead" style="font-size:1.2cqw">Clique nele na barra de tarefas, embaixo da tela.</div></div></div><div class="cartao"><kbd><i class="fa-brands fa-windows"></i></kbd> + <kbd>E</kbd><p class="txt" style="margin:.8cqh 0 0"><b>Atalho direto:</b> abre o Explorador na hora, de qualquer lugar.</p></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-computer-mouse"></i></span><div><strong style="font-size:1.5cqw">Dois cliques para abrir</strong><div class="lead" style="font-size:1.2cqw">Pasta abre e mostra o que tem dentro; arquivo abre no programa dele.</div></div></div></div>
  <figure class="foto-real"><img src="assets/img/explorador-windows11.jpg" alt="Janela real do Explorador de Arquivos do Windows 11"><figcaption>Explorador de Arquivos de verdade, no Windows 11 · Imagem: Microsoft</figcaption></figure></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
 <section class="slide" data-titulo="Partes do Explorador"><p class="rotulo">Aula 01 · Explorador</p><h2 class="titulo">As 4 partes <span style="color:var(--magenta)">que você precisa conhecer</span></h2><div class="grade-2"><div class="janela">
- <div class="janela-topo"><i class="fa-solid fa-folder" style="color:#F2A007"></i> <span class="marcador">1</span> Este Computador › Documentos <span style="margin-left:auto" class="marcador">2</span> <i class="fa-solid fa-magnifying-glass"></i> Pesquisar em Documentos</div>
+ <div class="janela-topo"><i class="fa-solid fa-folder" style="color:#F2A007"></i> <span class="marcador">1</span> Este Computador › Documentos <span style="margin-left:auto" class="marcador">2</span> <i class="fa-solid fa-magnifying-glass"></i> Pesquisar em Documentos <span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div>
  <div class="janela-corpo"><div class="lateral"><span><span class="marcador">3</span></span><span><i class="fa-solid fa-house"></i> Início</span><span><i class="fa-solid fa-desktop"></i> Área de Trabalho</span><span><i class="fa-solid fa-download"></i> Downloads</span><span><i class="fa-solid fa-file-lines"></i> Documentos</span><span><i class="fa-solid fa-image"></i> Imagens</span><span><i class="fa-solid fa-computer"></i> Este Computador</span><span><i class="fa-brands fa-usb"></i> Pen drive (E:)</span></div>
  <div class="arquivos"><span><span class="marcador">4</span></span><span></span><span></span><div><i class="fa-solid fa-folder"></i>Trabalho</div><div><i class="fa-solid fa-folder"></i>Estudos</div><div><i class="fa-solid fa-folder"></i>Fotos</div><div class="arq"><i class="fa-solid fa-file-word"></i>aviso.docx</div><div class="arq"><i class="fa-solid fa-file-excel"></i>caixa.xlsx</div><div class="arq"><i class="fa-solid fa-file-pdf"></i>curriculo.pdf</div></div></div></div>
  <div class="lista">

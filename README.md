@@ -43,4 +43,4 @@ Desenhos SVG próprios, flat, nas cores rosa/magenta/vinho. Sem imagens genéric
 ## Créditos de imagem (Aula 01)
 
 - `assets/img/windows11-menu-iniciar.jpg` e `assets/img/explorador-windows11.jpg`: imagens oficiais da Microsoft (páginas Windows Tips: Start Menu e File Explorer), uso educacional com crédito nos slides.
-- `assets/logos/*.svg`: logos de Linux, Apple, Android, Chrome, Edge e Firefox via Simple Icons (CC0), marcas de seus respectivos donos.
+- `assets/logos/*.svg`: logos de Linux, Apple e Android via Simple Icons (CC0); logos oficiais coloridos de Chrome, Edge, Firefox e Opera via Wikimedia Commons. Marcas de seus respectivos donos.
