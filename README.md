@@ -5,7 +5,7 @@ Site das aulas do curso de Informática Básica, baseado na apostila Focar Lab (
 ## Como abrir
 
 - **Home:** `index.html` — apresenta as 9 aulas para selecionar. A Aula 01 está disponível; as demais estão marcadas "Em breve".
-- **Aula 01:** `aula-01.html` — Arquivos, pastas e atalhos (29 slides). Use o botão **Apresentar em tela cheia**, avance com as setas do teclado ou deslizando, abra o **Índice** para pular de slide e **Imprimir** para gerar um PDF com um slide por página.
+- **Aula 01:** `aula-01.html` — Arquivos, pastas e atalhos (35 slides, com bloco de sistemas operacionais e Conhecendo o Windows 11). Use o botão **Apresentar em tela cheia**, avance com as setas do teclado ou deslizando, abra o **Índice** para pular de slide e **Imprimir** para gerar um PDF com um slide por página.
 - **Amostra do modelo:** `aula-01-amostra.html` — os 4 slides usados para aprovar o visual.
 
 Tudo funciona offline: fonte Inter (com Arial de reserva), ícones Font Awesome ficam locais em `assets/` e as ilustrações são SVG desenhados inline, sem depender de CDN.
@@ -34,3 +34,8 @@ Fundo rosa clarinho `#FFF5F8`, magenta `#E91E63`, vinho `#4A1028`, borda `#F6C6D
 ## Ilustrações
 
 Desenhos SVG próprios, flat, nas cores rosa/magenta/vinho. Sem imagens genéricas de banco.
+
+## Créditos de imagem (Aula 01)
+
+- `assets/img/windows11-menu-iniciar.jpg` e `assets/img/explorador-windows11.jpg`: imagens oficiais da Microsoft (páginas Windows Tips: Start Menu e File Explorer), uso educacional com crédito nos slides.
+- `assets/logos/*.svg`: logos de Linux, Apple, Android e Chrome via Simple Icons (CC0), marcas de seus respectivos donos.
