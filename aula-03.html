@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 03 — Word I: documento profissional | Informática Básica</title>
+<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+<style>
+  @font-face{font-family:Inter;src:url(assets/fontes/inter-latin-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Inter;src:url(assets/fontes/inter-latin-ext-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  :root{--fundo:#FFF5F8;--magenta:#E91E63;--magenta-forte:#C2185B;--vinho:#4A1028;--borda:#F6C6D8}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--fundo);color:var(--vinho);font-family:Inter,Arial,Helvetica,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+  .titulo{font-family:Inter,Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.02em}
+  header.barra{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 1rem;border-bottom:1px solid var(--borda);background:#fff}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--borda);background:#fff;color:var(--vinho);font-weight:700;border-radius:999px;padding:.55rem 1rem;cursor:pointer;font-size:.95rem}
+  .btn:hover{border-color:var(--magenta)}
+  .btn-primario{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .btn-primario:hover{background:var(--magenta-forte)}
+  main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:1rem 1.25rem}
+  #palco{position:relative;width:min(100%,calc((100dvh - 8.5rem)*16/9));aspect-ratio:16/9;background:var(--fundo);border:1px solid var(--borda);border-radius:1.25rem;overflow:hidden;container-type:size}
+  #palco:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border:none;border-radius:0}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:3.6cqh 4.2cqw 0}
+  .slide.ativo{display:flex}
+  .rotulo{display:flex;align-items:center;gap:.7cqw;font-size:1.15cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-forte)}
+  .rotulo::after{content:"";flex:1;height:2px;background:var(--borda)}
+  h1{font-size:5.2cqw;line-height:1.04;margin:1.2cqh 0}
+  h2{font-size:3.7cqw;line-height:1.08;margin:1.2cqh 0 2.4cqh}
+  .lead{font-size:1.8cqw;line-height:1.42;color:rgba(74,16,40,.78)}
+  .rodape{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.8cqh 0 2.4cqh;border-top:1px solid var(--borda)}
+  .progresso{position:absolute;left:0;top:0;height:.55cqh;background:var(--magenta);transition:width .3s;z-index:5}
+  .contador{font-weight:800;font-size:1.15cqw}
+  .nav{display:flex;gap:.6cqw}
+  .nav button{width:3.4cqw;height:3.4cqw;min-width:2.4rem;min-height:2.4rem;border-radius:999px;border:1px solid var(--borda);background:#fff;color:var(--vinho);cursor:pointer;font-size:1.2cqw}
+  .nav button:hover{border-color:var(--magenta);color:var(--magenta-forte)}
+  .cartao{background:#fff;border:1px solid var(--borda);border-radius:1.4cqw;padding:2.3cqh 1.8cqw}
+  .icone{width:4.1cqw;height:4.1cqw;border-radius:1.1cqw;background:var(--magenta);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.85cqw;flex:none}
+  .chip{display:inline-flex;align-items:center;gap:.5cqw;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:.7cqh 1.1cqw;font-weight:700;font-size:1.15cqw}
+  figure{margin:0;position:relative;overflow:hidden;border-radius:1.4cqw;border:1px solid var(--borda);background:#fff}
+  figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);border-top:1px solid var(--borda);padding:.7cqh 1cqw;font-size:.95cqw;font-weight:600}
+  kbd{font-family:Inter,Arial,Helvetica,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-width:3.2cqw;padding:.8cqh .7cqw;background:#fff;border:2px solid var(--borda);border-bottom-width:5px;border-radius:.7cqw;font-family:Inter,Arial,Helvetica,sans-serif;font-weight:800;font-size:1.5cqw;color:var(--vinho)}
+  .arvore{font-size:1.5cqw;line-height:1.9;font-weight:600}
+  .arvore i{color:#F2A007;width:1.8cqw;text-align:center}
+  .arvore .arq i{color:var(--magenta)}
+  .ext{display:flex;flex-wrap:wrap;gap:.7cqw}
+  .ext span{background:var(--fundo);border:1px solid var(--borda);border-radius:.8cqw;padding:.7cqh .9cqw;font-weight:800;font-size:1.25cqw}
+  #fechar-lb{position:absolute;top:1rem;right:1rem}
+  .creditos{font-size:.8rem;color:rgba(74,16,40,.6);text-align:center;padding:.4rem 1rem .7rem}
+  @media (max-width:640px){header.barra .esconder{display:none}}
+  h1,h2,h3,strong{font-family:Inter,Arial,Helvetica,sans-serif}
+  .grade-capa{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6cqw;align-items:stretch;flex:1;min-height:0}
+  .grade-2{display:grid;grid-template-columns:1.12fr .88fr;gap:2.4cqw;flex:1;min-height:0;align-items:center;align-content:center}
+  .grade-3{display:grid;grid-template-columns:1fr 1fr .52fr;gap:1.8cqw;flex:1;min-height:0;align-items:center;align-content:center}
+  .grade-4{display:grid;grid-template-columns:1.12fr .88fr;gap:2.2cqw;flex:1;min-height:0;align-items:center;align-content:center}
+  .objetivos{display:grid;grid-template-rows:repeat(4,auto);align-content:center;gap:2cqh;min-height:0}
+  .atalhos{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:2cqh 1.8cqw;flex:1;min-height:0}
+  #aviso-girar{display:none}
+  @media (orientation:portrait) and (max-width:820px){
+    #aviso-girar{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--magenta-forte);padding:.45rem 1rem 0;text-align:center}
+    .creditos{display:none}
+    header.barra{padding:.5rem .75rem}
+    main{padding:.5rem}
+    #palco{width:100%}
+  }
+  @media (max-height:520px){.creditos{display:none}header.barra{padding:.4rem .75rem}}
+
+
+  .grade-2b{display:grid;grid-template-columns:1fr 1fr;gap:2cqh 2.2cqw;flex:1;min-height:0;align-content:center}
+  .grade-3c{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;flex:1;min-height:0;align-content:center}
+  .grade-4c{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;flex:1;min-height:0;align-content:center}
+  .lista{display:flex;flex-direction:column;gap:2.6cqh;justify-content:center;min-height:0}
+  .passos{display:flex;flex-direction:column;gap:2.2cqh;justify-content:center}
+  .passo{display:flex;gap:1.2cqw;align-items:flex-start}
+  .num{width:3.2cqw;height:3.2cqw;flex:none;border-radius:999px;background:var(--magenta);color:#fff;font-weight:900;font-size:1.4cqw;display:flex;align-items:center;justify-content:center}
+  .txt{font-size:1.62cqw;line-height:1.42}
+  .txt b{font-weight:800}
+  .alerta{background:#FFF3E0;border:1px solid #F2C48D;border-radius:1.2cqw;padding:2cqh 1.7cqw;font-size:1.45cqw;line-height:1.45}
+  .dica{background:#fff;border:1px solid var(--borda);border-radius:1.2cqw;padding:2cqh 1.7cqw;font-size:1.45cqw;line-height:1.45}
+  table{width:100%;border-collapse:collapse;font-size:1.45cqw;background:#fff}
+  th,td{border:1px solid var(--borda);padding:1.5cqh 1.1cqw;text-align:left;vertical-align:middle}
+  th{background:var(--fundo);font-weight:800}
+  .janela{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .janela-topo{display:flex;align-items:center;gap:.8cqw;padding:1.2cqh 1.2cqw;border-bottom:1px solid var(--borda);background:var(--fundo);font-size:1.15cqw;font-weight:700}
+  .janela-corpo{display:grid;grid-template-columns:.34fr .66fr;flex:1;min-height:0}
+  .lateral{border-right:1px solid var(--borda);padding:1.6cqh 1.2cqw;display:flex;flex-direction:column;gap:1.3cqh;font-size:1.25cqw;font-weight:600}
+  .lateral i{color:var(--magenta);width:1.7cqw;text-align:center}
+  .arquivos{padding:1.8cqh 1.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqh 1.2cqw;align-content:start;text-align:center;font-size:1.25cqw;font-weight:700}
+  .arquivos i{font-size:3cqw;color:#F2A007;display:block;margin-bottom:.6cqh}
+  .arquivos .arq i{color:var(--magenta)}
+  .marcador{display:inline-flex;width:2cqw;height:2cqw;border-radius:999px;background:var(--magenta);color:#fff;font-weight:900;font-size:1.05cqw;align-items:center;justify-content:center;flex:none}
+  #indice{position:fixed;inset:0;background:rgba(255,245,248,.98);z-index:40;display:none;padding:2rem;overflow:auto}
+  #indice.aberto{display:block}
+  #indice .itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin-top:1.2rem}
+  #indice button{text-align:left;background:#fff;border:1px solid var(--borda);border-radius:.9rem;padding:.8rem 1rem;font:inherit;font-weight:700;cursor:pointer;color:var(--vinho)}
+  #indice button:hover{border-color:var(--magenta)}
+  .resposta{display:none;margin-top:.7cqh;font-size:1.2cqw;color:var(--magenta-forte);font-weight:700}
+  .resposta.aberta{display:block}
+  @media print{
+    header.barra,.creditos,#aviso-girar,#indice{display:none!important}
+    body{overflow:visible;display:block}
+    main{padding:0;display:block}
+    #palco{width:100%;aspect-ratio:auto;border:none;border-radius:0;overflow:visible}
+    .slide{position:relative;display:flex!important;inset:auto;height:100vh;page-break-after:always;break-after:page}
+    .progresso{display:none}
+    .resposta{display:block}
+    @page{size:landscape;margin:0}
+  }
+
+  /* ilustrações desenhadas + travas contra overflow/sobreposição */
+  .slide{overflow:hidden}
+  .slide>*{flex:none}
+  .slide>.grade-capa,.slide>.grade-2,.slide>.grade-3,.slide>.grade-4,.slide>.grade-2b,.slide>.grade-3c,.slide>.grade-4c,.slide>.atalhos,.slide>.lista,.slide>.grade-foto,.slide>.jogo-grade{flex:1 1 auto;min-height:0}
+  .grade-capa>*,.grade-2>*,.grade-3>*,.grade-4>*,.grade-2b>*,.grade-3c>*,.grade-4c>*{min-height:0;min-width:0}
+  figure.ilustracao{height:100%;min-height:0;display:flex;background:#FFF0F5}
+  figure.ilustracao svg{width:100%;height:100%;display:block}
+  .coluna-entrega{display:flex;flex-direction:column;gap:1.6cqh;height:100%;min-height:0}
+  .coluna-entrega figure.ilustracao{flex:0 1 36%;min-height:0}
+  .coluna-entrega .cartao-entrega{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .cartao-entrega .arvore{line-height:1.65}
+  .lista,.passos,.objetivos{min-height:0}
+  table{font-size:1.38cqw}
+  th,td{padding:1.25cqh 1.1cqw}
+
+  .grade-capa,.grade-2,.grade-3,.grade-4{grid-template-rows:minmax(0,1fr);align-items:stretch}
+  figure.ilustracao{align-self:stretch}
+  h2{font-size:3.45cqw}
+
+  /* imagens reais + bloco Windows 11 — responsivas: proporção mantida, sem corte */
+  img{max-width:100%}
+  figure.foto-real{align-self:center;width:100%;height:auto;max-height:100%;min-height:0;min-width:0;display:flex;flex-direction:column;background:#fff}
+  figure.foto-real img{display:block;width:100%;height:auto;max-width:100%;max-height:64cqh;object-fit:contain;object-position:center;background:#EDF4FA}
+  figure.foto-real figcaption{position:static;flex:none}
+  .grade-foto{display:grid;grid-template-columns:1.25fr .75fr;gap:2.2cqw;flex:1;min-height:0;align-items:center}
+  .grade-foto>*{min-height:0;min-width:0}
+  .logo-so{display:block;margin:0 auto;width:min(4.6cqw,100%);height:auto;max-width:100%;max-height:12cqh;aspect-ratio:1;object-fit:contain}
+  .tela-desenho{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .tela-area{flex:1;min-height:0;background:#DCEFFB;position:relative;padding:1.6cqh 1.4cqw}
+  .tela-area .atalho-desk{display:flex;flex-direction:column;align-items:center;gap:.4cqh;width:7cqw;text-align:center;font-size:1.05cqw;font-weight:700;color:#123}
+  .tela-area .atalho-desk i{font-size:2.6cqw}
+  .barra-tarefas{flex:none;display:flex;align-items:center;gap:1cqw;background:#F3F7FB;border-top:1px solid var(--borda);padding:1.1cqh 1.2cqw;font-size:1.15cqw;font-weight:700}
+  .barra-tarefas .centro{margin:0 auto;display:flex;align-items:center;gap:1.1cqw}
+  .barra-tarefas i{font-size:1.7cqw}
+  .menu-iniciar-desenho{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;padding:1.8cqh 1.6cqw;display:flex;flex-direction:column;gap:1.5cqh;min-height:0}
+  .busca-desenho{display:flex;align-items:center;gap:.8cqw;border:1px solid var(--borda);border-radius:999px;padding:1cqh 1.2cqw;font-size:1.2cqw;color:rgba(74,16,40,.65);font-weight:600}
+  .apps-desenho{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqh 1cqw;text-align:center;font-size:1.05cqw;font-weight:700}
+  .apps-desenho i{font-size:2.4cqw;display:block;margin-bottom:.5cqh;color:var(--magenta)}
+  .encaixe{display:grid;grid-template-columns:1fr 1fr;gap:1cqw}
+  .encaixe div{border:2px solid var(--borda);border-radius:.9cqw;background:var(--fundo);padding:1.4cqh 1cqw;font-size:1.15cqw;font-weight:700;text-align:center}
+
+  /* mini-jogo final */
+  .jogo-titulo{font-size:2.7cqw;margin:1cqh 0 1.8cqh}
+  .jogo-grade{display:grid;gap:2cqw;min-height:0;align-items:stretch}
+  .jogo-grade>*{min-height:0;min-width:0}
+  .jogo-turma{grid-template-columns:.82fr 1.18fr}
+  .jogo-pergunta{grid-template-columns:1.28fr .72fr}
+  .jogo-podio{grid-template-columns:1.15fr .85fr}
+  .jogo-coluna{display:flex;flex-direction:column;gap:1.5cqh;min-height:0;justify-content:center}
+  .jogo-passos{display:flex;flex-direction:column;gap:1.6cqh}
+  .jogo-passo{display:flex;gap:1.1cqw;align-items:flex-start;background:#fff;border:1px solid var(--borda);border-radius:1.2cqw;padding:1.8cqh 1.4cqw}
+  .jogo-passo .num{width:2.8cqw;height:2.8cqw;font-size:1.25cqw}
+  .jogo-passo strong{font-size:1.35cqw}
+  .jogo-passo .lead{font-size:1.12cqw}
+  .jogo-alunos{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqh 1.4cqw;align-content:center;min-height:0}
+  .jogo-aluno{background:#fff;border:1px solid var(--borda);border-radius:1.2cqw;padding:1.6cqh 1.2cqw;display:flex;flex-direction:column;gap:1.1cqh}
+  .jogo-aluno.faltou{opacity:.55;background:var(--fundo)}
+  .jogo-aluno-topo{display:flex;align-items:center;gap:.8cqw}
+  .jogo-avatar{width:2.7cqw;height:2.7cqw;flex:none;border-radius:999px;background:var(--magenta);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2cqw}
+  .jogo-aluno.faltou .jogo-avatar{background:rgba(74,16,40,.35)}
+  .jogo-nome{flex:1;min-width:0;border:none;border-bottom:2px dashed var(--borda);background:transparent;color:var(--vinho);font:inherit;font-size:1.35cqw;font-weight:800;padding:.3cqh .2cqw;outline:none}
+  .jogo-nome:focus{border-bottom-color:var(--magenta)}
+  .jogo-presenca{border:1px solid var(--borda);background:var(--fundo);color:var(--magenta-forte);border-radius:999px;padding:.7cqh 1cqw;font:inherit;font-size:1.05cqw;font-weight:800;cursor:pointer;white-space:nowrap}
+  .jogo-presenca[aria-pressed="false"]{background:#fff;color:rgba(74,16,40,.6)}
+  .jogo-presenca:hover{border-color:var(--magenta)}
+  .jogo-acoes{display:flex;align-items:center;gap:1cqw;flex-wrap:wrap}
+  .jogo-btn{border:1px solid var(--borda);background:#fff;color:var(--vinho);border-radius:999px;padding:1.1cqh 1.5cqw;font:inherit;font-size:1.2cqw;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:.6cqw}
+  .jogo-btn:hover:not(:disabled){border-color:var(--magenta);color:var(--magenta-forte)}
+  .jogo-btn:disabled{opacity:.45;cursor:not-allowed}
+  .jogo-btn-primario{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .jogo-btn-primario:hover:not(:disabled){background:var(--magenta-forte);color:#fff}
+  .jogo-meta{display:flex;align-items:center;gap:.8cqw;flex-wrap:wrap}
+  .jogo-pergunta-texto{background:#fff;border:1px solid var(--borda);border-radius:1.3cqw;padding:2cqh 1.6cqw;font-size:1.95cqw;line-height:1.3;font-weight:800}
+  .jogo-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqh 1.2cqw}
+  .jogo-opcao{display:flex;align-items:center;gap:1cqw;text-align:left;background:#fff;border:2px solid var(--borda);border-radius:1.3cqw;padding:1.7cqh 1.3cqw;font:inherit;color:var(--vinho);cursor:pointer;min-height:12.5cqh}
+  .jogo-opcao:hover:not(:disabled){border-color:var(--magenta)}
+  .jogo-opcao:disabled{cursor:default}
+  .jogo-letra{width:3cqw;height:3cqw;flex:none;border-radius:999px;background:var(--fundo);border:2px solid var(--borda);display:flex;align-items:center;justify-content:center;font-size:1.35cqw;font-weight:900;color:var(--magenta-forte)}
+  .jogo-opcao-texto{flex:1;font-size:1.32cqw;line-height:1.3;font-weight:700}
+  .jogo-votos{flex:none;display:flex;flex-direction:column;align-items:center;gap:.3cqh}
+  .jogo-votos-num{min-width:2.4cqw;text-align:center;background:var(--magenta);color:#fff;border-radius:999px;padding:.35cqh .6cqw;font-size:1.05cqw;font-weight:900}
+  .jogo-votos-nomes{font-size:.92cqw;font-weight:700;color:rgba(74,16,40,.65);text-align:center;max-width:9cqw;line-height:1.25}
+  .jogo-opcao.correta{border-color:#1B7A43;background:#EAF6EF}
+  .jogo-opcao.correta .jogo-letra{background:#1B7A43;border-color:#1B7A43;color:#fff}
+  .jogo-opcao.errada{border-color:#C62828;background:#FDECEC}
+  .jogo-opcao.errada .jogo-letra{background:#C62828;border-color:#C62828;color:#fff}
+  .jogo-consenso{border:1px solid var(--borda);background:#fff;border-radius:1.2cqw;padding:1.5cqh 1.4cqw;font-size:1.25cqw;line-height:1.4;font-weight:700;display:flex;gap:.9cqw;align-items:center;min-height:8cqh}
+  .jogo-consenso i{font-size:1.7cqw;color:var(--magenta);flex:none}
+  .jogo-consenso.com-consenso{border-color:#1B7A43;background:#EAF6EF}
+  .jogo-consenso.com-consenso i{color:#1B7A43}
+  .jogo-consenso.sem-consenso{border-color:#F2C48D;background:#FFF3E0}
+  .jogo-consenso.sem-consenso i{color:#B26A00}
+  .jogo-painel{background:#fff;border:1px solid var(--borda);border-radius:1.3cqw;padding:1.8cqh 1.3cqw;display:flex;flex-direction:column;gap:1.1cqh;min-height:0;justify-content:center}
+  .jogo-painel h3{font-size:1.45cqw;margin:0}
+  .jogo-painel .jogo-dica{font-size:1.02cqw;color:rgba(74,16,40,.68);line-height:1.35;margin:0}
+  .jogo-linha{display:flex;align-items:center;gap:.7cqw;border:1px solid var(--borda);border-radius:1cqw;padding:.9cqh .9cqw;background:var(--fundo);cursor:pointer}
+  .jogo-linha.selecionado{border-color:var(--magenta);background:#FFF0F5}
+  .jogo-linha.faltou{opacity:.5;cursor:default}
+  .jogo-linha-nome{flex:1;min-width:0;font-size:1.18cqw;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jogo-linha-nome small{display:block;font-size:.95cqw;font-weight:700;color:rgba(74,16,40,.62)}
+  .jogo-pontos{flex:none;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:.3cqh .7cqw;font-size:1cqw;font-weight:900;color:var(--magenta-forte)}
+  .jogo-letras{display:flex;gap:.45cqw;flex:none}
+  .jogo-letra-btn{width:2.55cqw;height:2.55cqw;border-radius:999px;border:2px solid var(--borda);background:#fff;color:var(--vinho);font:inherit;font-size:1.1cqw;font-weight:900;cursor:pointer;padding:0}
+  .jogo-letra-btn:hover:not(:disabled){border-color:var(--magenta)}
+  .jogo-letra-btn.escolhida{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .jogo-letra-btn:disabled{opacity:.45;cursor:not-allowed}
+  .jogo-passar{width:auto;padding:0 .7cqw;border-radius:999px;font-size:.95cqw}
+  .jogo-resultado{flex:none;font-size:1.15cqw;font-weight:900}
+  .jogo-resultado.acertou{color:#1B7A43}
+  .jogo-resultado.errou{color:#C62828}
+  .podio{display:flex;align-items:flex-end;justify-content:center;gap:1.6cqw;flex:1;min-height:0;padding-top:2cqh}
+  .podio-lugar{display:flex;flex-direction:column;align-items:center;gap:1cqh;width:11cqw;text-align:center}
+  .podio-nome{font-size:1.45cqw;font-weight:900;line-height:1.2;word-break:break-word}
+  .podio-pontos{font-size:1.1cqw;font-weight:800;color:rgba(74,16,40,.68)}
+  .podio-bloco{width:100%;border-radius:1.2cqw 1.2cqw 0 0;background:var(--magenta);color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:1.4cqh;font-size:2.6cqw;font-weight:900}
+  .podio-lugar:nth-child(1) .podio-bloco{height:15cqh;background:#F2A007}
+  .podio-lugar:nth-child(2) .podio-bloco{height:23cqh}
+  .podio-lugar:nth-child(3) .podio-bloco{height:11cqh;background:var(--magenta-forte)}
+  .podio-medalha{font-size:2.6cqw;color:#F2A007}
+  .placar-lista{display:flex;flex-direction:column;gap:1.1cqh}
+  .placar-linha{display:flex;align-items:center;gap:1cqw;background:var(--fundo);border:1px solid var(--borda);border-radius:1cqw;padding:1.2cqh 1.2cqw;font-size:1.25cqw;font-weight:800}
+  .placar-linha .pos{width:2.6cqw;height:2.6cqw;flex:none;border-radius:999px;background:var(--magenta);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1cqw}
+  .placar-linha .nome{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media print{.jogo-acoes,.jogo-letras{display:none!important}}
+
+  /* Aula 02: desenho do navegador, teclado e resultados */
+  .navg{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0;width:100%}
+  .navg-abas{display:flex;align-items:flex-end;gap:.6cqw;background:#F3E3EC;padding:1cqh 1.2cqw 0;font-size:1.1cqw;font-weight:700}
+  .navg-aba{background:#fff;border:1px solid var(--borda);border-bottom:none;border-radius:.8cqw .8cqw 0 0;padding:.9cqh 1.2cqw;display:flex;gap:.7cqw;align-items:center;white-space:nowrap}
+  .navg-aba.inativa{background:#EAD3E0;color:rgba(74,16,40,.65)}
+  .navg-mais{font-size:1.5cqw;font-weight:900;color:var(--magenta-forte);padding:0 .4cqw .6cqh}
+  .navg-barra{display:flex;align-items:center;gap:.9cqw;padding:1.3cqh 1.2cqw;border-bottom:1px solid var(--borda);font-size:1.25cqw}
+  .navg-barra .seta{width:2.6cqw;height:2.6cqw;flex:none;border-radius:999px;border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;color:var(--vinho);background:#fff}
+  .navg-endereco{flex:1;min-width:0;display:flex;align-items:center;gap:.8cqw;background:var(--fundo);border:2px solid var(--borda);border-radius:999px;padding:1cqh 1.3cqw;font-weight:700;white-space:nowrap;overflow:hidden}
+  .navg-endereco .cadeado{color:#1B7A43}
+  .navg-endereco .estrela{margin-left:auto;color:#F2A007}
+  .navg-fav{display:flex;gap:1.4cqw;align-items:center;padding:1cqh 1.4cqw;border-bottom:1px solid var(--borda);font-size:1.12cqw;font-weight:700;flex-wrap:wrap}
+  .navg-fav i{color:#F2A007}
+  .navg-corpo{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;padding:2.4cqh 2cqw;text-align:center}
+  .google-logo{font-size:4.6cqw;font-weight:900;letter-spacing:-.03em}
+  .busca-grande{display:flex;align-items:center;gap:1cqw;width:88%;border:2px solid var(--borda);border-radius:999px;padding:1.6cqh 1.6cqw;font-size:1.35cqw;color:rgba(74,16,40,.65);font-weight:600;text-align:left;background:#fff}
+  .resultado{background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.7cqh 1.5cqw;text-align:left}
+  .resultado .site{font-size:1.1cqw;font-weight:700;color:rgba(74,16,40,.7)}
+  .resultado .titulo-res{font-size:1.55cqw;font-weight:800;color:#1A56C4;margin:.4cqh 0}
+  .resultado .desc{font-size:1.18cqw;line-height:1.4;color:rgba(74,16,40,.8)}
+  .patrocinado{display:inline-block;background:#FFF3E0;border:1px solid #F2C48D;border-radius:.6cqw;padding:.2cqh .7cqw;font-weight:900;font-size:1cqw;color:#8A5A00;margin-right:.6cqw}
+  .teclado-casa{display:flex;flex-direction:column;gap:1.2cqh;align-items:center}
+  .fileira-teclas{display:flex;gap:.8cqw}
+  .tecla-casa{width:5.2cqw;height:9.5cqh;border:2px solid var(--borda);border-bottom-width:6px;border-radius:1cqw;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2cqw;font-weight:900;position:relative}
+  .tecla-casa small{font-size:.92cqw;font-weight:800;color:rgba(74,16,40,.65)}
+  .tecla-casa .risco{width:1.6cqw;height:.55cqh;background:var(--magenta);border-radius:999px;margin-top:.7cqh}
+  .tecla-casa.esq{background:#FDE7F0}.tecla-casa.dir{background:#E7F0FE}
+  .espaco{width:34cqw;height:7cqh;border:2px solid var(--borda);border-bottom-width:6px;border-radius:1cqw;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15cqw;font-weight:800;color:rgba(74,16,40,.65)}
+  .url-partes{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;font-size:1.7cqw;font-weight:800}
+  .url-partes .parte{border-radius:.9cqw;padding:1cqh 1cqw;border:2px solid var(--borda);background:#fff}
+  .logo-nav{display:block;margin:0 auto;width:min(5.2cqw,100%);height:auto;max-height:13cqh;aspect-ratio:1;object-fit:contain}
+
+  /* responsividade: nada estica nem corta — altura pelo conteúdo, palco sempre 16:9 */
+  #palco:fullscreen{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));aspect-ratio:16/9;inset:0;margin:auto}
+  .grade-2,.grade-3,.grade-4{align-items:center}
+  .grade-2b,.grade-3c,.grade-4c,.atalhos{align-items:center}
+  .alerta,.dica{height:fit-content;max-height:100%;align-self:center}
+  .grade-2>.cartao,.grade-3>.cartao,.grade-4>.cartao{height:fit-content;max-height:100%;align-self:center}
+  .lista,.passos,.objetivos{max-height:100%}
+  .navg,.janela,.tela-desenho,.menu-iniciar-desenho,.teclado-casa{max-height:100%;align-self:center;width:100%}
+  .slide img,.slide svg{max-width:100%}
+  .slide>*{min-width:0}
+
+  /* revisão Vicente: controles de janela, desenhos Google/favoritos e cartões iguais */
+  .controles-janela{margin-left:auto;display:flex;gap:.45cqw;align-items:center;padding-bottom:.7cqh;flex:none}
+  .janela-topo .controles-janela{padding-bottom:0}
+  .cj{width:2.7cqw;height:3.1cqh;min-width:1.7rem;min-height:1.45rem;border:1px solid var(--borda);background:#fff;border-radius:.65cqw;position:relative;flex:none}
+  .cj.min::after{content:"";position:absolute;left:30%;right:30%;bottom:28%;height:2px;background:var(--vinho);border-radius:999px}
+  .cj.max::after{content:"";position:absolute;inset:27% 29%;border:2px solid var(--vinho);border-radius:.18cqw}
+  .cj.fechar{background:#E81123;border-color:#E81123}
+  .cj.fechar::before,.cj.fechar::after{content:"";position:absolute;left:24%;right:24%;top:calc(50% - 1px);height:2px;background:#fff;border-radius:999px}
+  .cj.fechar::before{transform:rotate(45deg)} .cj.fechar::after{transform:rotate(-45deg)}
+  .aba-fechar{width:1.55cqw;height:1.55cqw;min-width:1rem;min-height:1rem;border-radius:999px;background:var(--fundo);border:1px solid var(--borda);position:relative;flex:none}
+  .aba-fechar::before,.aba-fechar::after{content:"";position:absolute;left:27%;right:27%;top:calc(50% - 1px);height:2px;background:var(--vinho);border-radius:999px}
+  .aba-fechar::before{transform:rotate(45deg)} .aba-fechar::after{transform:rotate(-45deg)}
+  .iguais{align-items:stretch}
+  .iguais>.cartao{height:100%;display:flex;flex-direction:column;min-height:0}
+  .iguais .chip{margin-top:auto;align-self:flex-start}
+  .logo-nav{width:min(6.4cqw,100%);max-height:15cqh}
+  .busca-google-topo{display:flex;align-items:center;gap:1.1cqw;background:#fff;border:2px solid var(--borda);border-radius:999px;padding:1.25cqh 1.5cqw;font-size:1.45cqw;font-weight:800}
+  .busca-google-topo .g{font-size:2.3cqw;font-weight:900;color:#4285F4}
+  .busca-google-topo .termo{flex:1}.busca-google-topo .lupa{color:var(--magenta-forte);font-size:1.6cqw}
+  .guia-google{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0;width:100%}
+  .guia-google .navg-abas{padding-top:.8cqh}
+  .guia-busca{display:flex;align-items:center;gap:1cqw;padding:1.6cqh 1.6cqw .8cqh}
+  .guia-busca .google-mini{font-size:2.2cqw;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+  .guia-busca .campo{flex:1;display:flex;align-items:center;gap:.8cqw;border:2px solid var(--borda);border-radius:999px;padding:1.05cqh 1.2cqw;font-size:1.28cqw;font-weight:800}
+  .guia-busca .campo i{margin-left:auto;color:#4285F4}
+  .filtros-google{display:flex;gap:.65cqw;align-items:center;padding:1.1cqh 1.6cqw;border-bottom:2px solid var(--borda);flex-wrap:wrap}
+  .filtro-google{display:inline-flex;align-items:center;gap:.5cqw;border:1px solid var(--borda);background:var(--fundo);border-radius:999px;padding:.75cqh .95cqw;font-size:1.13cqw;font-weight:800;white-space:nowrap}
+  .filtro-google i{color:var(--magenta-forte)}
+  .filtro-google.ativo{background:var(--magenta);border-color:var(--magenta);color:#fff}.filtro-google.ativo i{color:#fff}
+  .guia-resultados{padding:1.5cqh 1.7cqw;display:flex;flex-direction:column;gap:1.25cqh}
+  .guia-resultado .site{font-size:1.02cqw;font-weight:700;color:rgba(74,16,40,.68)}
+  .guia-resultado .titulo-res{font-size:1.38cqw;font-weight:800;color:#1A56C4}
+  .guia-resultado .desc{font-size:1.08cqw;line-height:1.35;color:rgba(74,16,40,.8)}
+  .chamada-filtro{display:flex;gap:.7cqw;align-items:center;background:#FFF0F5;border:1px solid var(--borda);border-radius:1cqw;padding:1cqh 1.1cqw;font-size:1.12cqw;font-weight:800;color:var(--magenta-forte)}
+  .fav-item{display:inline-flex;align-items:center;gap:.5cqw;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:.65cqh .9cqw;white-space:nowrap}
+  .fav-item i{color:#F2A007}.fav-item .site-icone{color:var(--magenta-forte)}
+  .navg-fav.destaque{background:#FFF0F5;border-bottom:2px solid var(--magenta)}
+  .estrela-circulo{display:inline-flex;width:2.8cqw;height:2.8cqw;border:2px solid var(--magenta);border-radius:999px;align-items:center;justify-content:center;background:#fff;flex:none}
+  .endereco-real{display:flex;align-items:center;gap:.9cqw;background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.35cqh 1.2cqw;font-size:1.25cqw;font-weight:800}
+  .endereco-real i{color:#1B7A43}.endereco-real small{display:block;font-size:1.02cqw;color:rgba(74,16,40,.68);font-weight:700}
+  .aviso-inseguro{background:#FDECEC;border:2px solid #E8A0A0;border-radius:1.1cqw;padding:1.5cqh 1.3cqw;font-size:1.18cqw;line-height:1.4}
+  .aviso-inseguro .barra-insegura{display:flex;align-items:center;gap:.7cqw;background:#fff;border:1px solid #E8A0A0;border-radius:999px;padding:.8cqh 1cqw;font-weight:800;margin-bottom:1cqh}
+  .aviso-inseguro .barra-insegura i{color:#C62828}
+  .exemplo-busca{display:flex;gap:1cqw;align-items:flex-start;background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.45cqh 1.25cqw}
+  .exemplo-busca .icone{width:3.5cqw;height:3.5cqw;font-size:1.55cqw;border-radius:1cqw}
+  .exemplo-busca strong{font-size:1.28cqw}.exemplo-busca .lead{font-size:1.08cqw}
+  .abas-exemplo{display:flex;flex-direction:column;gap:1.25cqh}
+  .aba-exemplo{display:flex;align-items:center;gap:1cqw;background:var(--fundo);border:1px solid var(--borda);border-radius:1.1cqw;padding:1.35cqh 1.2cqw;text-align:left}
+  .aba-exemplo .icone{width:3.6cqw;height:3.6cqw;font-size:1.55cqw;border-radius:1cqw}
+  .aba-exemplo strong{font-size:1.3cqw}.aba-exemplo .lead{font-size:1.08cqw}
+
+  /* símbolos inline no texto: botãozinho desenhado, no padrão das teclas de atalho */
+  .sim{display:inline-flex;align-items:center;justify-content:center;vertical-align:-.24em;width:1.5em;height:1.5em;margin:0 .14em;border:2px solid var(--borda);border-bottom-width:4px;border-radius:.5em;background:#fff;position:relative;flex:none;font-size:1em;line-height:1}
+  .sim i{font-size:.85em;line-height:1}
+  .sim-mais{border-radius:999px;border-color:var(--magenta);color:var(--magenta-forte)}
+  .sim-mais::before,.sim-mais::after{content:"";position:absolute;background:var(--magenta-forte);border-radius:999px}
+  .sim-mais::before{left:26%;right:26%;top:calc(50% - .07em);height:.14em}
+  .sim-mais::after{top:26%;bottom:26%;left:calc(50% - .07em);width:.14em}
+  .sim-aba{border-radius:999px;background:var(--fundo)}
+  .sim-aba::before,.sim-aba::after{content:"";position:absolute;left:28%;right:28%;top:calc(50% - .06em);height:.12em;background:var(--vinho);border-radius:999px}
+  .sim-aba::before{transform:rotate(45deg)} .sim-aba::after{transform:rotate(-45deg)}
+  .sim-fechar{background:#E81123;border-color:#B50D1B;border-radius:.45em}
+  .sim-fechar::before,.sim-fechar::after{content:"";position:absolute;left:25%;right:25%;top:calc(50% - .07em);height:.14em;background:#fff;border-radius:999px}
+  .sim-fechar::before{transform:rotate(45deg)} .sim-fechar::after{transform:rotate(-45deg)}
+  .sim-min::after{content:"";position:absolute;left:28%;right:28%;bottom:26%;height:.13em;background:var(--vinho);border-radius:999px}
+  .sim-max::after{content:"";position:absolute;inset:27% 29%;border:.13em solid var(--vinho);border-radius:.12em}
+  .sim-pontos{border-radius:999px;color:var(--vinho)}
+  .sim-estrela{border-radius:999px;color:#F2A007;border-color:#F2C48D}
+  .sim-cadeado{border-radius:999px;color:#1B7A43;border-color:#9FD3B4}
+  .sim-seta{border-radius:999px;color:var(--vinho)}
+  kbd.kbd-inline{min-width:1.9em;padding:.1em .5em;font-size:.92em;border-bottom-width:3px;border-radius:.45em;vertical-align:-.14em;margin:0 .1em}
+  .navg-mais{display:inline-flex;align-items:center;justify-content:center;width:2.2cqw;height:2.2cqw;min-width:1.4rem;min-height:1.4rem;border:2px solid var(--magenta);border-bottom-width:4px;border-radius:999px;background:#fff;margin-bottom:.55cqh;padding:0}
+  .navg-barra>.fa-ellipsis-vertical{display:inline-flex;align-items:center;justify-content:center;width:2.6cqw;height:2.6cqw;flex:none;border:1px solid var(--borda);border-bottom-width:3px;border-radius:999px;background:#fff;color:var(--vinho)}
+
+  /* extensões do navegador */
+  .ext-barra-icone{display:inline-flex;align-items:center;justify-content:center;width:2.6cqw;height:2.6cqw;flex:none;border:1px solid var(--borda);border-bottom-width:3px;border-radius:999px;background:#fff}
+  .ext-barra-icone img{width:1.55cqw;height:1.55cqw;object-fit:contain}
+  .ext-barra-icone i{font-size:1.15cqw}
+  .ext-logo{width:3.4cqw;height:3.4cqw;object-fit:contain;flex:none}
+  .ext-pin{color:var(--magenta-forte)}
+
+  /* Aula 03: desenho da tela do Word e da folha */
+  .word-janela{background:#fff;border:2px solid var(--borda);border-radius:1.2cqw;overflow:hidden;display:flex;flex-direction:column;min-height:0;width:100%}
+  .word-topo{display:flex;align-items:center;gap:.9cqw;background:#2B579A;color:#fff;padding:1.1cqh 1.2cqw;font-size:1.15cqw;font-weight:700}
+  .word-topo img{width:2cqw;height:2cqw;object-fit:contain;background:#fff;border-radius:.45cqw;padding:.15cqw}
+  .word-topo .acesso-rapido{display:flex;gap:.55cqw;align-items:center}
+  .word-topo .acesso-rapido span{width:2.2cqw;height:2.2cqw;border-radius:.55cqw;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:1.05cqw}
+  .word-topo .nome-doc{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .word-topo .controles-janela{padding-bottom:0}
+  .word-guias{display:flex;gap:1.5cqw;align-items:center;background:#2B579A;color:#D6E4F0;padding:.4cqh 1.4cqw 0;font-size:1.18cqw;font-weight:700;flex-wrap:wrap}
+  .word-guias .guia-ativa{background:#F3F6FB;color:#2B579A;border-radius:.7cqw .7cqw 0 0;padding:.75cqh 1.1cqw}
+  .word-faixa{display:flex;gap:1.1cqw;align-items:stretch;background:#F3F6FB;border-bottom:1px solid var(--borda);padding:1.2cqh 1.2cqw;min-height:0}
+  .grupo-faixa{display:flex;flex-direction:column;gap:.7cqh;border-right:1px solid #D6E4F0;padding-right:1.1cqw}
+  .grupo-faixa:last-child{border-right:none;padding-right:0}
+  .grupo-faixa .ferramentas{display:flex;gap:.5cqw;align-items:center;flex:1}
+  .grupo-faixa .nome-grupo{font-size:.95cqw;font-weight:700;color:rgba(74,16,40,.62);text-align:center}
+  .botao-faixa{min-width:2.7cqw;height:3.6cqh;border:1px solid #D6E4F0;border-radius:.55cqw;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.25cqw;font-weight:800;color:#2B579A;padding:0 .55cqw}
+  .botao-faixa.ativo{background:#D6E4F0;border-color:#2B579A}
+  .campo-faixa{display:flex;align-items:center;gap:.6cqw;border:1px solid #D6E4F0;border-radius:.55cqw;background:#fff;padding:.55cqh .8cqw;font-size:1.15cqw;font-weight:700;color:var(--vinho);white-space:nowrap}
+  .regua{display:flex;justify-content:space-between;background:#EDF2F8;border-bottom:1px solid var(--borda);padding:.45cqh 3.4cqw;font-size:.9cqw;font-weight:700;color:rgba(74,16,40,.55)}
+  .folha-area{flex:1;min-height:0;background:#E4EAF2;display:flex;align-items:flex-start;justify-content:center;padding:1.8cqh 1.4cqw;overflow:hidden}
+  .folha{background:#fff;width:min(50%,34cqw);aspect-ratio:1/1.24;border:1px solid #C9D4E4;padding:2.6cqh 2.2cqw;font-family:Arial,Helvetica,sans-serif;color:#222;overflow:hidden}
+  .folha .doc-titulo{text-align:center;font-weight:900;font-size:1.35cqw;letter-spacing:.06em;margin-bottom:2cqh}
+  .folha .doc-texto{font-size:1.12cqw;line-height:1.65;text-align:justify}
+  .folha .doc-data{text-align:right;font-size:1.12cqw;margin-top:2.2cqh}
+  .folha .doc-assinatura{text-align:center;font-size:1.08cqw;margin-top:3.4cqh;line-height:1.5}
+  .folha .linha-assinatura{border-top:2px solid #222;width:62%;margin:0 auto .7cqh}
+  .word-status{display:flex;align-items:center;gap:1.4cqw;background:#2B579A;color:#fff;padding:.95cqh 1.3cqw;font-size:1.08cqw;font-weight:700}
+  .word-status .zoom{margin-left:auto;display:flex;align-items:center;gap:.8cqw}
+  .word-status .zoom .trilho{width:7cqw;height:.7cqh;background:rgba(255,255,255,.35);border-radius:999px;position:relative}
+  .word-status .zoom .trilho::after{content:"";position:absolute;left:55%;top:50%;transform:translate(-50%,-50%);width:1.3cqw;height:1.3cqw;border-radius:999px;background:#fff}
+  .logo-word{display:block;margin:0 auto;width:min(6.4cqw,100%);height:auto;max-height:15cqh;aspect-ratio:1;object-fit:contain}
+  .alin-exemplo{background:#fff;border:1px solid var(--borda);border-radius:1.1cqw;padding:1.6cqh 1.4cqw;font-family:Arial,Helvetica,sans-serif;font-size:1.18cqw;line-height:1.55;color:#333;min-height:13cqh}
+  .tabela-desenho{width:100%;border-collapse:collapse;font-size:1.25cqw;background:#fff}
+  .tabela-desenho th{background:#2B579A;color:#fff;border:1px solid #2B579A;padding:1.2cqh 1cqw;text-align:left}
+  .tabela-desenho td{border:1px solid #C9D4E4;padding:1.2cqh 1cqw}
+  .grade-tabela{display:grid;grid-template-columns:repeat(4,1fr);gap:.45cqw}
+  .grade-tabela span{aspect-ratio:2.3;border:2px solid #C9D4E4;border-radius:.4cqw;background:#fff}
+  .grade-tabela span.marcado{background:#D6E4F0;border-color:#2B579A}
+  .folha-grande{background:#fff;border:2px solid var(--borda);border-radius:.6cqw;padding:3cqh 2.6cqw;font-family:Arial,Helvetica,sans-serif;color:#222;max-height:100%;overflow:hidden}
+  .folha-grande .doc-titulo{text-align:center;font-weight:900;font-size:1.7cqw;letter-spacing:.06em;margin-bottom:2.6cqh}
+  .folha-grande .doc-texto{font-size:1.38cqw;line-height:1.8;text-align:justify}
+  .folha-grande .doc-data{text-align:right;font-size:1.38cqw;margin-top:3cqh}
+  .folha-grande .doc-assinatura{text-align:center;font-size:1.3cqw;margin-top:4.6cqh;line-height:1.55}
+  .folha-grande .linha-assinatura{border-top:2px solid #222;width:58%;margin:0 auto .8cqh}
+  .anotacao{display:flex;gap:.9cqw;align-items:flex-start;background:#FFF0F5;border:1px solid var(--borda);border-radius:1cqw;padding:1.25cqh 1.15cqw;font-size:1.15cqw;font-weight:700;line-height:1.4}
+  .anotacao .marcador{margin-top:.15cqh}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div style="display:flex;align-items:center;gap:.7rem">
+    <a class="btn" href="index.html"><i class="fa-solid fa-arrow-left"></i> Todas as aulas</a>
+    <div><strong class="titulo" style="font-size:1.15rem">Aula 03 · Word I: documento profissional</strong>
+    <div class="esconder" style="font-size:.8rem;color:rgba(74,16,40,.65)">Informática Básica · 1h30 · Entrega: declaração formatada</div></div>
+  </div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+    <button class="btn" id="btn-indice"><i class="fa-solid fa-list"></i> Índice</button>
+    <button class="btn" id="btn-imprimir"><i class="fa-solid fa-print"></i> Imprimir</button>
+    <button class="btn btn-primario" id="btn-tela-cheia"><i class="fa-solid fa-expand"></i> Apresentar em tela cheia</button>
+  </div>
+</header>
+<p id="aviso-girar"><i class="fa-solid fa-mobile-screen-button"></i> Vire o celular de lado para ver o slide maior</p>
+<main><div id="palco" aria-live="polite"><div class="progresso" id="progresso"></div>
+<section class="slide" data-titulo="Capa"><div class="grade-capa"><div style="display:flex;flex-direction:column;justify-content:center"><p class="rotulo">Aula 03 · Informática Básica</p><h1 class="titulo">Word I:<br>documento <span style="color:var(--magenta)">profissional</span></h1><p class="lead">Hoje você escreve no Word, formata bonito e sai com uma declaração pronta para assinar.</p><div style="display:flex;flex-wrap:wrap;gap:.7cqw;margin-top:2.4cqh"><span class="chip"><i class="fa-regular fa-clock" style="color:var(--magenta)"></i> 1h30 de aula</span><span class="chip"><i class="fa-solid fa-file-lines" style="color:var(--magenta)"></i> Entrega: declaração formatada</span><span class="chip"><i class="fa-solid fa-keyboard" style="color:var(--magenta)"></i> Atalhos em português</span></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="acesso-rapido"><span title="Salvar"><i class="fa-regular fa-floppy-disk"></i></span><span title="Desfazer"><i class="fa-solid fa-rotate-left"></i></span><span title="Refazer"><i class="fa-solid fa-rotate-right"></i></span></span><span class="nome-doc">declaracao.docx — Word</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div class="word-guias"><span>Arquivo</span><span class="guia-ativa">Página Inicial</span><span>Inserir</span><span>Layout</span><span>Referências</span><span>Revisão</span><span>Exibir</span></div><div class="word-faixa"><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-regular fa-paste"></i></span><span class="botao-faixa"><i class="fa-solid fa-scissors"></i></span><span class="botao-faixa"><i class="fa-regular fa-copy"></i></span><span class="botao-faixa"><i class="fa-solid fa-paint-roller"></i></span></div><div class="nome-grupo">Área de Transferência</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="campo-faixa">Arial</span><span class="campo-faixa">12</span><span class="botao-faixa ativo">N</span><span class="botao-faixa" style="font-style:italic">I</span><span class="botao-faixa" style="text-decoration:underline">S</span></div><div class="nome-grupo">Fonte</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-solid fa-align-left"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-center"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-right"></i></span><span class="botao-faixa ativo"><i class="fa-solid fa-align-justify"></i></span><span class="botao-faixa"><i class="fa-solid fa-list-ul"></i></span></div><div class="nome-grupo">Parágrafo</div></div></div><div class="regua"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span></div><div class="folha-area"><div class="folha"><div class="doc-titulo">DECLARAÇÃO DE COMPARECIMENTO</div><div class="doc-texto">Declaramos, para os devidos fins, que <b>João Silva Santos</b> compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h.</div><div class="doc-data">Crateús – CE, 12 de janeiro de 2027.</div><div class="doc-assinatura"><div class="linha-assinatura"></div>Ana Paula Lima<br>Recepção – Clínica Exemplo</div></div></div><div class="word-status"><span>Página 1 de 1</span><span>86 palavras</span><span class="zoom"><i class="fa-solid fa-minus"></i><span class="trilho"></span><i class="fa-solid fa-plus"></i> 100%</span></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Retomada da Aula 02"><p class="rotulo">Aula 03 · Começando</p><h2 class="titulo">Você navegou e pesquisou. <span style="color:var(--magenta)">Hoje você escreve</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-star"></i></span><div><strong style="font-size:1.5cqw">Favoritos guardados</strong><div class="lead" style="font-size:1.2cqw">Trabalho, Estudos e Serviços na barra, a um clique.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-shield-halved"></i></span><div><strong style="font-size:1.5cqw">Olho no endereço</strong><div class="lead" style="font-size:1.2cqw">Site falso se reconhece lendo o endereço letra por letra.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-keyboard"></i></span><div><strong style="font-size:1.5cqw">Dedos na barra de casa</strong><div class="lead" style="font-size:1.2cqw">ASDF e JKLÇ — hoje eles vão digitar um documento de verdade.</div></div></div></div><div class="cartao" style="text-align:center"><img class="logo-word" src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><h3 class="titulo" style="font-size:2cqw;margin:1cqh 0">Microsoft Word</h3><p class="txt">O programa de textos mais pedido no trabalho e na escola. Reconheça pelo <b>W azul</b>.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Objetivo e entrega"><p class="rotulo">Aula 03 · Objetivo</p><h2 class="titulo">Hoje você aprende — e já <span style="color:var(--magenta)">entrega pronto</span></h2><div class="grade-2"><div class="objetivos"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-window-restore"></i></span><div><strong style="font-size:1.5cqw">Abrir, salvar e conhecer a tela</strong><div class="lead" style="font-size:1.2cqw">Guias, faixa de opções, régua, folha e barra de status.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-font"></i></span><div><strong style="font-size:1.5cqw">Formatar fonte e parágrafo</strong><div class="lead" style="font-size:1.2cqw">Negrito, tamanho, cor, alinhamento e espaçamento.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-table"></i></span><div><strong style="font-size:1.5cqw">Criar uma tabela simples</strong><div class="lead" style="font-size:1.2cqw">Produto, quantidade e preço, com a primeira linha destacada.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-file-lines"></i></span><div><strong style="font-size:1.5cqw">Escrever declaração e requerimento</strong><div class="lead" style="font-size:1.2cqw">Os dois documentos mais pedidos no trabalho e na escola.</div></div></div></div><div class="coluna-entrega"><div class="cartao cartao-entrega"><p style="margin:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta-forte);font-size:1.25cqw"><i class="fa-solid fa-flag-checkered"></i> Entrega da aula</p><h3 class="titulo" style="font-size:2.3cqw;margin:1cqh 0">Declaração formatada, salva na pasta Trabalho</h3><div class="arvore"><div><i class="fa-solid fa-align-center"></i> Título centralizado em negrito</div><div><i class="fa-solid fa-align-justify"></i> Texto justificado, Arial 12, espaçamento 1,5</div><div><i class="fa-solid fa-signature"></i> Data à direita e assinatura</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Roteiro da aula"><p class="rotulo">Aula 03 · Roteiro</p><h2 class="titulo">Como vão ser os <span style="color:var(--magenta)">90 minutos</span></h2><div class="grade-4c iguais"><div class="cartao"><span class="icone"><i class="fa-solid fa-window-restore"></i></span><h3 class="titulo" style="font-size:1.9cqw">1 · Conhecer o Word</h3><p class="txt">Abrir, conhecer a tela, digitar e selecionar texto.</p><span class="chip">20 min</span></div><div class="cartao"><span class="icone"><i class="fa-solid fa-font"></i></span><h3 class="titulo" style="font-size:1.9cqw">2 · Formatar</h3><p class="txt">Fonte, negrito, alinhamento, listas, espaçamento e salvar.</p><span class="chip">30 min</span></div><div class="cartao"><span class="icone"><i class="fa-solid fa-table"></i></span><h3 class="titulo" style="font-size:1.9cqw">3 · Tabela e declaração</h3><p class="txt">Tabela simples, declaração x requerimento e o modelo.</p><span class="chip">25 min</span></div><div class="cartao"><span class="icone"><i class="fa-solid fa-flag-checkered"></i></span><h3 class="titulo" style="font-size:1.9cqw">4 · Entrega + jogo</h3><p class="txt">Formatar a sua declaração e mini-jogo para fixar.</p><span class="chip">15 min</span></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="O que é o Word"><p class="rotulo">Aula 03 · Word</p><h2 class="titulo">O Word é onde o texto <span style="color:var(--magenta)">vira documento</span></h2><div class="grade-2b iguais"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-file-lines"></i></span><div><strong style="font-size:1.5cqw">Declaração e requerimento</strong><div class="lead" style="font-size:1.2cqw">Comparecimento, residência, pedido à escola ou à empresa.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-id-card"></i></span><div><strong style="font-size:1.5cqw">Currículo</strong><div class="lead" style="font-size:1.2cqw">O documento que apresenta você para uma vaga de trabalho.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-briefcase"></i></span><div><strong style="font-size:1.5cqw">Trabalho e escola</strong><div class="lead" style="font-size:1.2cqw">Cartas, avisos, orçamentos e trabalhos escolares.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-file-pdf"></i></span><div><strong style="font-size:1.5cqw">Pronto para enviar e imprimir</strong><div class="lead" style="font-size:1.2cqw">Você formata no Word e envia em PDF, sem desmanchar.</div></div></div></div><p class="dica" style="margin-top:1.8cqh"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Texto bem formatado passa <b>confiança</b>: quem recebe lê sem esforço e leva o documento a sério.</p><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Abrir o Word"><p class="rotulo">Aula 03 · Word</p><h2 class="titulo">Abrir um documento <span style="color:var(--magenta)">em branco</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Pressione a tecla <kbd><i class="fa-brands fa-windows"></i></kbd> e digite <b>Word</b>.</div></div><div class="passo"><span class="num">2</span><div class="txt">Clique no programa <b>Microsoft Word</b>, o do W azul.</div></div><div class="passo"><span class="num">3</span><div class="txt">Clique em <b>Documento em branco</b>.</div></div><div class="passo"><span class="num">4</span><div class="txt">A folha aparece: é só <b>começar a digitar</b>.</div></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="nome-doc">Word</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div style="padding:2.2cqh 2cqw;display:flex;flex-direction:column;gap:1.6cqh"><strong style="font-size:1.5cqw">Novo</strong><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw"><div style="border:2px solid #2B579A;border-radius:1cqw;padding:2cqh 1.2cqw;text-align:center;background:#F3F6FB"><i class="fa-regular fa-file" style="font-size:3.4cqw;color:#2B579A"></i><div style="font-weight:800;font-size:1.3cqw;margin-top:.8cqh">Documento em branco</div></div><div style="border:1px solid var(--borda);border-radius:1cqw;padding:2cqh 1.2cqw;text-align:center"><i class="fa-solid fa-file-lines" style="font-size:3.4cqw;color:var(--magenta)"></i><div style="font-weight:800;font-size:1.3cqw;margin-top:.8cqh">Modelos prontos</div></div></div><p class="txt" style="margin:0">Nesta aula, sempre <b>Documento em branco</b>: você aprende a montar do zero.</p></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Partes da tela do Word"><p class="rotulo">Aula 03 · Word</p><h2 class="titulo">A tela do Word, <span style="color:var(--magenta)">parte por parte</span></h2><div class="grade-2" style="grid-template-columns:1.3fr .7fr"><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="acesso-rapido"><span title="Salvar"><i class="fa-regular fa-floppy-disk"></i></span><span title="Desfazer"><i class="fa-solid fa-rotate-left"></i></span><span title="Refazer"><i class="fa-solid fa-rotate-right"></i></span></span><span class="nome-doc">declaracao.docx — Word</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div class="word-guias"><span>Arquivo</span><span class="guia-ativa">Página Inicial</span><span>Inserir</span><span>Layout</span><span>Referências</span><span>Revisão</span><span>Exibir</span></div><div class="word-faixa"><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-regular fa-paste"></i></span><span class="botao-faixa"><i class="fa-solid fa-scissors"></i></span><span class="botao-faixa"><i class="fa-regular fa-copy"></i></span><span class="botao-faixa"><i class="fa-solid fa-paint-roller"></i></span></div><div class="nome-grupo">Área de Transferência</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="campo-faixa">Arial</span><span class="campo-faixa">12</span><span class="botao-faixa ativo">N</span><span class="botao-faixa" style="font-style:italic">I</span><span class="botao-faixa" style="text-decoration:underline">S</span></div><div class="nome-grupo">Fonte</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-solid fa-align-left"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-center"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-right"></i></span><span class="botao-faixa ativo"><i class="fa-solid fa-align-justify"></i></span><span class="botao-faixa"><i class="fa-solid fa-list-ul"></i></span></div><div class="nome-grupo">Parágrafo</div></div></div><div class="regua"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span></div><div class="folha-area"><div class="folha"><div class="doc-titulo">DECLARAÇÃO DE COMPARECIMENTO</div><div class="doc-texto">Declaramos, para os devidos fins, que <b>João Silva Santos</b> compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h.</div><div class="doc-data">Crateús – CE, 12 de janeiro de 2027.</div><div class="doc-assinatura"><div class="linha-assinatura"></div>Ana Paula Lima<br>Recepção – Clínica Exemplo</div></div></div><div class="word-status"><span>Página 1 de 1</span><span>86 palavras</span><span class="zoom"><i class="fa-solid fa-minus"></i><span class="trilho"></span><i class="fa-solid fa-plus"></i> 100%</span></div></div><div class="lista" style="gap:1.3cqh"><div class="anotacao"><span class="marcador">1</span><span><b>Acesso rápido</b> — salvar, desfazer e refazer, no canto de cima.</span></div><div class="anotacao"><span class="marcador">2</span><span><b>Guias</b> — Arquivo, Página Inicial, Inserir… cada uma mostra um grupo de ferramentas.</span></div><div class="anotacao"><span class="marcador">3</span><span><b>Faixa de opções</b> — os botões da guia aberta: Fonte, Parágrafo…</span></div><div class="anotacao"><span class="marcador">4</span><span><b>Régua</b> — mostra margens e recuos da folha.</span></div><div class="anotacao"><span class="marcador">5</span><span><b>Folha</b> — onde o documento acontece.</span></div><div class="anotacao"><span class="marcador">6</span><span><b>Barra de status e zoom</b> — página, palavras e tamanho na tela.</span></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="As guias do Word"><p class="rotulo">Aula 03 · Word</p><h2 class="titulo">Cada guia é uma <span style="color:var(--magenta)">caixa de ferramentas</span></h2><div class="grade-3c iguais"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-folder-open"></i></span><div><strong style="font-size:1.5cqw">Arquivo</strong><div class="lead" style="font-size:1.2cqw">Salvar, abrir, imprimir e exportar em PDF.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-house"></i></span><div><strong style="font-size:1.5cqw">Página Inicial</strong><div class="lead" style="font-size:1.2cqw">Fonte, parágrafo, listas e pincel. A que você mais usa.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-plus"></i></span><div><strong style="font-size:1.5cqw">Inserir</strong><div class="lead" style="font-size:1.2cqw">Tabela, imagem, número de página e quebra de página.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-ruler-combined"></i></span><div><strong style="font-size:1.5cqw">Layout</strong><div class="lead" style="font-size:1.2cqw">Margens, tamanho do papel A4 e orientação.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-spell-check"></i></span><div><strong style="font-size:1.5cqw">Revisão</strong><div class="lead" style="font-size:1.2cqw">Ortografia e gramática antes de entregar.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-eye"></i></span><div><strong style="font-size:1.5cqw">Exibir</strong><div class="lead" style="font-size:1.2cqw">Zoom, régua e o jeito de ver a folha na tela.</div></div></div></div><p class="dica" style="margin-top:1.8cqh"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Não achou um botão? Pense <b>em qual caixa ele mora</b>: texto é Página Inicial, tabela é Inserir, margem é Layout.</p><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Digitar no Word"><p class="rotulo">Aula 03 · Escrever</p><h2 class="titulo">Digitar é só o começo: <span style="color:var(--magenta)">o cursor manda</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-i-cursor"></i></span><div><strong style="font-size:1.5cqw">O cursor pisca onde o texto entra</strong><div class="lead" style="font-size:1.2cqw">Clique em qualquer lugar da folha para levar o cursor até lá.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-paragraph"></i></span><div><strong style="font-size:1.5cqw">Enter começa parágrafo novo</strong><div class="lead" style="font-size:1.2cqw">Não aperte Enter no fim de cada linha: o Word quebra sozinho.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-delete-left"></i></span><div><strong style="font-size:1.5cqw">Apagar: duas teclas</strong><div class="lead" style="font-size:1.2cqw">Backspace apaga para trás; Delete apaga para a frente.</div></div></div></div><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-arrow-up"></i></span><div><strong style="font-size:1.5cqw">Maiúscula com Shift</strong><div class="lead" style="font-size:1.2cqw">Segure Shift e aperte a letra. Caps Lock trava tudo em maiúscula.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-language"></i></span><div><strong style="font-size:1.5cqw">Acento: primeiro a tecla, depois a letra</strong><div class="lead" style="font-size:1.2cqw">Para á: aperte o acento, solte e aperte o a. Para ç, tecla própria.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-keyboard"></i></span><div><strong style="font-size:1.5cqw">Dedos na barra de casa</strong><div class="lead" style="font-size:1.2cqw">ASDF e JKLÇ, como no treino da Aula 02.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Selecionar o texto"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Regra de ouro: <span style="color:var(--magenta)">selecione antes de formatar</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt"><b>Arrastar o mouse</b> sobre o texto, do começo ao fim do trecho.</div></div><div class="passo"><span class="num">2</span><div class="txt"><b>Dois cliques</b> selecionam uma palavra inteira.</div></div><div class="passo"><span class="num">3</span><div class="txt"><b>Três cliques</b> selecionam o parágrafo inteiro.</div></div><div class="passo"><span class="num">4</span><div class="txt"><kbd>Ctrl</kbd> + <kbd>T</kbd> seleciona <b>tudo</b>, o documento inteiro.</div></div></div><div class="lista"><div class="cartao" style="font-family:Arial,Helvetica,sans-serif;font-size:1.45cqw;line-height:1.6">Declaramos que <span style="background:#BDD7EE;border-radius:.3cqw;padding:.1cqh .3cqw"><b>João Silva Santos</b></span> compareceu a esta clínica no dia 12 de janeiro de 2027.</div><p class="dica" style="margin:0"><i class="fa-solid fa-highlighter" style="color:var(--magenta)"></i> O trecho <b>pintado de azul</b> é o selecionado. É nele que o negrito, a cor e o tamanho vão agir — sem selecionar, nada muda no texto que já está escrito.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Fonte: tipo, tamanho e cor"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Fonte legível, <span style="color:var(--magenta)">tamanho certo</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-font"></i></span><div><strong style="font-size:1.5cqw">Tipo de letra</strong><div class="lead" style="font-size:1.2cqw">Arial, Calibri ou Times. Documento formal pede letra simples.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-text-height"></i></span><div><strong style="font-size:1.5cqw">Tamanho 11 ou 12 no texto</strong><div class="lead" style="font-size:1.2cqw">Título pode ser 14 ou 16. Texto menor que 11 cansa a vista.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-palette"></i></span><div><strong style="font-size:1.5cqw">Cor: preto no documento formal</strong><div class="lead" style="font-size:1.2cqw">Cor só em título ou destaque — declaração é preto no branco.</div></div></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="nome-doc">Grupo Fonte — guia Página Inicial</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div class="word-faixa"><div class="grupo-faixa"><div class="ferramentas"><span class="campo-faixa" style="font-size:1.5cqw;padding:.9cqh 1.1cqw">Arial <i class="fa-solid fa-chevron-down"></i></span><span class="campo-faixa" style="font-size:1.5cqw;padding:.9cqh 1.1cqw">12 <i class="fa-solid fa-chevron-down"></i></span><span class="botao-faixa" style="min-width:3.4cqw;height:4.6cqh;font-size:1.6cqw">N</span><span class="botao-faixa" style="min-width:3.4cqw;height:4.6cqh;font-size:1.6cqw;font-style:italic">I</span><span class="botao-faixa" style="min-width:3.4cqw;height:4.6cqh;font-size:1.6cqw;text-decoration:underline">S</span><span class="botao-faixa" style="min-width:3.4cqw;height:4.6cqh;font-size:1.6cqw;color:#C00000">A</span></div><div class="nome-grupo">Fonte</div></div></div><div style="padding:2.2cqh 2cqw;display:flex;flex-direction:column;gap:1.4cqh;font-family:Arial,Helvetica,sans-serif"><div style="font-size:2cqw;font-weight:900">Título em Arial 14, negrito</div><div style="font-size:1.4cqw;line-height:1.6">Texto do documento em Arial 12: tamanho confortável para ler no papel e na tela.</div><div style="font-size:1.05cqw;color:rgba(74,16,40,.65)">Texto pequeno demais, tamanho 9: difícil de ler, evite.</div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Negrito, itálico e sublinhado"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Três destaques, <span style="color:var(--magenta)">atalhos em português</span></h2><div class="grade-3c iguais"><div class="cartao" style="text-align:center"><p style="font-size:2.6cqw;font-weight:900;margin:0">Negrito</p><p><kbd>Ctrl</kbd> + <kbd>N</kbd></p><p class="txt">Títulos e informações importantes.</p></div><div class="cartao" style="text-align:center"><p style="font-size:2.6cqw;font-style:italic;margin:0">Itálico</p><p><kbd>Ctrl</kbd> + <kbd>I</kbd></p><p class="txt">Palavras em outra língua e nomes de obras.</p></div><div class="cartao" style="text-align:center"><p style="font-size:2.6cqw;text-decoration:underline;margin:0">Sublinhado</p><p><kbd>Ctrl</kbd> + <kbd>S</kbd></p><p class="txt">Use pouco: parece link de internet.</p></div></div><p class="alerta" style="margin-top:1.8cqh"><i class="fa-solid fa-triangle-exclamation" style="color:#B26A00"></i> No Word em português, <b>Ctrl + S sublinha — não salva</b>. Salvar é <b>Ctrl + B</b>, como você viu na Aula 01.</p><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Exercício 1"><p class="rotulo">Aula 03 · Vamos praticar</p><h2 class="titulo">Mão na massa: <span style="color:var(--magenta)">exercício 1</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Digite um <b>texto de 4 linhas sobre você</b>: nome, cidade, o que você faz e um plano.</div></div><div class="passo"><span class="num">2</span><div class="txt">Na primeira linha, escreva um <b>título</b> para o texto.</div></div><div class="passo"><span class="num">3</span><div class="txt">Selecione o título: <b>negrito</b> (<kbd>Ctrl</kbd> + <kbd>N</kbd>), tamanho <b>14</b> e <b>centralizado</b>.</div></div><div class="passo"><span class="num">4</span><div class="txt">Selecione o restante: tamanho <b>12</b> e <b>justificado</b>.</div></div></div><div class="cartao" style="text-align:center"><i class="fa-solid fa-stopwatch" style="font-size:5cqw;color:var(--magenta)"></i><p class="txt"><b>5 minutos.</b><br>Terminou? Ajude o colega do lado — ensinar fixa o aprendizado.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Alinhamento"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Quatro alinhamentos, <span style="color:var(--magenta)">cada um no seu lugar</span></h2><div class="grade-4c" style="align-items:start"><div><div class="alin-exemplo" style="text-align:left">As linhas começam todas no mesmo ponto, como este aviso da escola.</div><div class="cartao" style="display:flex;gap:1cqw;align-items:center;margin-top:1.4cqh"><span class="icone" style="width:3.6cqw;height:3.6cqw;font-size:1.55cqw"><i class="fa-solid fa-align-left"></i></span><div><strong style="font-size:1.35cqw">À esquerda</strong><div class="lead" style="font-size:1.1cqw">Textos comuns, e-mails e listas.</div></div></div></div><div><div class="alin-exemplo" style="text-align:center">DECLARAÇÃO DE COMPARECIMENTO</div><div class="cartao" style="display:flex;gap:1cqw;align-items:center;margin-top:1.4cqh"><span class="icone" style="width:3.6cqw;height:3.6cqw;font-size:1.55cqw"><i class="fa-solid fa-align-center"></i></span><div><strong style="font-size:1.35cqw">Centralizado</strong><div class="lead" style="font-size:1.1cqw">Títulos, avisos e nome sob a assinatura.</div></div></div></div><div><div class="alin-exemplo" style="text-align:right">Crateús – CE, 12 de janeiro de 2027.</div><div class="cartao" style="display:flex;gap:1cqw;align-items:center;margin-top:1.4cqh"><span class="icone" style="width:3.6cqw;height:3.6cqw;font-size:1.55cqw"><i class="fa-solid fa-align-right"></i></span><div><strong style="font-size:1.35cqw">À direita</strong><div class="lead" style="font-size:1.1cqw">Data e local no fim do documento.</div></div></div></div><div><div class="alin-exemplo" style="text-align:justify">O texto fica reto dos dois lados, com cara de documento oficial.</div><div class="cartao" style="display:flex;gap:1cqw;align-items:center;margin-top:1.4cqh"><span class="icone" style="width:3.6cqw;height:3.6cqw;font-size:1.55cqw"><i class="fa-solid fa-align-justify"></i></span><div><strong style="font-size:1.35cqw">Justificado</strong><div class="lead" style="font-size:1.1cqw">Corpo de declarações, contratos e ofícios.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Espaçamento e recuo"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Respiro entre linhas, <span style="color:var(--magenta)">sem apertar Enter à toa</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-arrows-up-down"></i></span><div><strong style="font-size:1.5cqw">Espaçamento 1,5</strong><div class="lead" style="font-size:1.2cqw">Deixa o documento mais fácil de ler. É o da nossa declaração.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-paragraph"></i></span><div><strong style="font-size:1.5cqw">Espaço antes e depois</strong><div class="lead" style="font-size:1.2cqw">Separa os parágrafos sem precisar apertar Enter várias vezes.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-indent"></i></span><div><strong style="font-size:1.5cqw">Recuo da primeira linha</strong><div class="lead" style="font-size:1.2cqw">Cursor no começo do parágrafo, aperte Tab: a linha entra um pouco.</div></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;align-items:start"><div><div class="alin-exemplo" style="min-height:22cqh;line-height:1.25">Declaramos que João Silva Santos compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h.</div><p class="txt" style="text-align:center;margin:.8cqh 0 0"><b>Espaçamento simples</b><br>linhas apertadas</p></div><div><div class="alin-exemplo" style="min-height:22cqh;line-height:1.9">Declaramos que João Silva Santos compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h.</div><p class="txt" style="text-align:center;margin:.8cqh 0 0"><b>Espaçamento 1,5</b><br>leitura confortável</p></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Listas"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Lista organiza: <span style="color:var(--magenta)">bolinha ou número</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-list-ul"></i></span><div><strong style="font-size:1.5cqw">Marcadores (bolinhas)</strong><div class="lead" style="font-size:1.2cqw">Para itens sem ordem: documentos para levar, compras, tarefas.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-list-ol"></i></span><div><strong style="font-size:1.5cqw">Numeração</strong><div class="lead" style="font-size:1.2cqw">Para passos em ordem: primeiro, segundo, terceiro.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-indent"></i></span><div><strong style="font-size:1.5cqw">Tab cria subitem</strong><div class="lead" style="font-size:1.2cqw">Na lista, Tab empurra o item para dentro; Shift + Tab traz de volta.</div></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;align-items:start"><div class="alin-exemplo" style="min-height:24cqh"><b>Levar no dia:</b><br>• Documento com foto<br>• CPF<br>• Comprovante de endereço<br>• Cartão do SUS</div><div class="alin-exemplo" style="min-height:24cqh"><b>Para se inscrever:</b><br>1. Preencha a ficha<br>2. Entregue na secretaria<br>3. Guarde o comprovante</div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Pincel de Formatação"><p class="rotulo">Aula 03 · Formatar</p><h2 class="titulo">Copiar a aparência, <span style="color:var(--magenta)">sem refazer tudo</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Selecione o texto que <b>já está bonito</b>.</div></div><div class="passo"><span class="num">2</span><div class="txt">Clique no <b>Pincel de Formatação</b>, na guia Página Inicial.</div></div><div class="passo"><span class="num">3</span><div class="txt"><b>Passe sobre</b> o texto que vai mudar: ele ganha a mesma aparência.</div></div></div><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-copy"></i></span><div><strong style="font-size:1.5cqw">Copiar e colar</strong><div class="lead" style="font-size:1.2cqw">Ctrl + C copia, Ctrl + V cola — texto, tabela e imagem.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-scissors"></i></span><div><strong style="font-size:1.5cqw">Recortar e colar</strong><div class="lead" style="font-size:1.2cqw">Ctrl + X tira daqui, Ctrl + V põe no lugar novo.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-paint-roller"></i></span><div><strong style="font-size:1.5cqw">Pincel é só a aparência</strong><div class="lead" style="font-size:1.2cqw">Ele copia fonte, tamanho e cor — não copia as palavras.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Desfazer e refazer"><p class="rotulo">Aula 03 · Escrever</p><h2 class="titulo">Errou? <span style="color:var(--magenta)">Desfaz sem medo</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-rotate-left"></i></span><div><strong style="font-size:1.5cqw">Desfazer: Ctrl + Z</strong><div class="lead" style="font-size:1.2cqw">Volta a última ação. Aperte de novo para voltar mais uma.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-rotate-right"></i></span><div><strong style="font-size:1.5cqw">Refazer: Ctrl + Y</strong><div class="lead" style="font-size:1.2cqw">Desfez sem querer? Refaz o que você acabou de desfazer.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-floppy-disk"></i></span><div><strong style="font-size:1.5cqw">Salvar protege o resto</strong><div class="lead" style="font-size:1.2cqw">Desfazer não salva: aperte Ctrl + B a cada parágrafo.</div></div></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="acesso-rapido"><span title="Salvar"><i class="fa-regular fa-floppy-disk"></i></span><span title="Desfazer" style="background:#fff;color:#2B579A"><i class="fa-solid fa-rotate-left"></i></span><span title="Refazer"><i class="fa-solid fa-rotate-right"></i></span></span><span class="nome-doc">Acesso rápido, no alto</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div style="padding:2.4cqh 2cqw;display:flex;flex-direction:column;gap:1.6cqh"><p class="txt" style="margin:0">Apagou um parágrafo sem querer? <b>Não digite tudo de novo.</b></p><p style="margin:0"><kbd>Ctrl</kbd> + <kbd>Z</kbd> <span class="txt">e o parágrafo volta.</span></p><p class="txt" style="margin:0">As setinhas do <b>acesso rápido</b>, no alto da janela, fazem o mesmo com o mouse.</p></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Margens e papel"><p class="rotulo">Aula 03 · Página</p><h2 class="titulo">Papel A4, em pé, <span style="color:var(--magenta)">margem normal</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-file"></i></span><div><strong style="font-size:1.5cqw">Tamanho A4</strong><div class="lead" style="font-size:1.2cqw">O papel padrão do Brasil: declaração, currículo e trabalho.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-arrows-up-down"></i></span><div><strong style="font-size:1.5cqw">Orientação Retrato</strong><div class="lead" style="font-size:1.2cqw">Folha em pé, como a nossa declaração. Paisagem é deitada.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-border-all"></i></span><div><strong style="font-size:1.5cqw">Margem Normal</strong><div class="lead" style="font-size:1.2cqw">Serve para a maioria dos documentos. Fica na guia Layout.</div></div></div></div><div style="display:flex;gap:1.6cqw;justify-content:center;align-items:flex-end"><div style="text-align:center"><div style="width:11cqw;aspect-ratio:1/1.414;background:#fff;border:2px solid #2B579A;border-radius:.5cqw;padding:1.2cqw"><div style="border:1px dashed var(--borda);height:100%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#2B579A;font-size:1.3cqw">A4</div></div><p class="txt" style="margin:.8cqh 0 0"><b>Retrato</b><br>em pé</p></div><div style="text-align:center"><div style="width:15.5cqw;aspect-ratio:1.414/1;background:#fff;border:2px solid var(--borda);border-radius:.5cqw;padding:1.2cqw"><div style="border:1px dashed var(--borda);height:100%;display:flex;align-items:center;justify-content:center;font-weight:900;color:rgba(74,16,40,.55);font-size:1.3cqw">A4</div></div><p class="txt" style="margin:.8cqh 0 0"><b>Paisagem</b><br>deitada, para tabela larga</p></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Tabela simples"><p class="rotulo">Aula 03 · Inserir</p><h2 class="titulo">Tabela em <span style="color:var(--magenta)">quatro passos</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Clique no lugar onde a <b>tabela vai ficar</b>.</div></div><div class="passo"><span class="num">2</span><div class="txt">Na guia <b>Inserir</b>, clique em <b>Tabela</b>.</div></div><div class="passo"><span class="num">3</span><div class="txt">Passe o mouse sobre os <b>quadradinhos</b> até o tamanho desejado e clique.</div></div><div class="passo"><span class="num">4</span><div class="txt">Digite em cada célula. Use <kbd>Tab</kbd> para pular para a próxima.</div></div></div><div class="lista" style="gap:1.6cqh"><div class="grade-tabela"><span class="marcado"></span><span class="marcado"></span><span class="marcado"></span><span></span><span class="marcado"></span><span class="marcado"></span><span class="marcado"></span><span></span><span class="marcado"></span><span class="marcado"></span><span class="marcado"></span><span></span><span></span><span></span><span></span><span></span></div><table class="tabela-desenho"><tr><th>Produto</th><th>Quantidade</th><th>Preço</th></tr><tr><td>Caderno</td><td>2</td><td>R$ 18,00</td></tr><tr><td>Caneta</td><td>5</td><td>R$ 3,50</td></tr></table><p class="dica" style="margin:0"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Clicando dentro da tabela, aparecem <b>Design da Tabela</b> (cores e bordas) e <b>Layout</b> (linhas e colunas).</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Exercícios 2 e 3"><p class="rotulo">Aula 03 · Vamos praticar</p><h2 class="titulo">Mão na massa: <span style="color:var(--magenta)">exercícios 2 e 3</span></h2><div class="grade-2b iguais"><div class="cartao"><p style="margin:0;font-weight:800;color:var(--magenta-forte);letter-spacing:.1em">EXERCÍCIO 2 · 5 MIN</p><h3 class="titulo" style="font-size:2.2cqw">Quatro alinhamentos</h3><p class="txt">Copie o seu parágrafo <b>três vezes</b> e use um <b>alinhamento diferente</b> em cada cópia.</p><p class="txt">Aplique <b>espaçamento 1,5</b> em tudo e compare o resultado.</p></div><div class="cartao"><p style="margin:0;font-weight:800;color:var(--magenta-forte);letter-spacing:.1em">EXERCÍCIO 3 · 5 MIN</p><h3 class="titulo" style="font-size:2.2cqw">Tabela de produtos</h3><p class="txt">Crie uma tabela de <b>3 colunas e 5 linhas</b>: Produto, Quantidade e Preço.</p><p class="txt">Deixe a <b>primeira linha em negrito</b> e com <b>cor de fundo</b>.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Salvar o documento"><p class="rotulo">Aula 03 · Arquivo</p><h2 class="titulo">Salvar cedo, <span style="color:var(--magenta)">salvar sempre</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Pressione <kbd>Ctrl</kbd> + <kbd>B</kbd> — ou <b>Arquivo</b> e <b>Salvar como</b>.</div></div><div class="passo"><span class="num">2</span><div class="txt">Clique em <b>Procurar</b> e escolha a pasta, por exemplo <b>Trabalho</b>.</div></div><div class="passo"><span class="num">3</span><div class="txt">Digite um <b>nome claro</b>: <b>declaracao</b>, não documento1.</div></div><div class="passo"><span class="num">4</span><div class="txt">Clique em <b>Salvar</b>. Depois, <kbd>Ctrl</kbd> + <kbd>B</kbd> a cada parágrafo.</div></div></div><div class="lista"><div class="cartao" style="text-align:center"><i class="fa-regular fa-floppy-disk" style="font-size:5cqw;color:var(--magenta)"></i><p class="txt"><b>Salve logo no começo.</b><br>Se faltar energia, você perde pouco.</p></div><p class="dica" style="margin:0"><i class="fa-solid fa-folder-open" style="color:var(--magenta)"></i> Nome claro + pasta certa, como na Aula 01: você <b>acha o arquivo depois</b>, sem procurar.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Word ou PDF?"><p class="rotulo">Aula 03 · Arquivo</p><h2 class="titulo"><span style="color:var(--magenta)">.docx</span> para editar, <span style="color:var(--magenta)">PDF</span> para enviar</h2><div class="grade-2b iguais"><div class="cartao" style="text-align:center"><i class="fa-solid fa-file-word" style="font-size:5.5cqw;color:#2B579A"></i><h3 class="titulo" style="font-size:2.2cqw;margin:1cqh 0">declaracao.docx</h3><p class="txt">O documento <b>editável</b> do Word: você abre, muda o texto e salva de novo.</p><p class="txt"><b>Guarde este</b> na pasta Trabalho.</p></div><div class="cartao" style="text-align:center"><i class="fa-solid fa-file-pdf" style="font-size:5.5cqw;color:#C62828"></i><h3 class="titulo" style="font-size:2.2cqw;margin:1cqh 0">declaracao.pdf</h3><p class="txt">O documento <b>fechado</b>: abre igual em qualquer aparelho, sem desmanchar a formatação.</p><p class="txt"><b>Envie este</b> por e-mail ou WhatsApp e leve para imprimir.</p></div></div><p class="dica" style="margin-top:1.8cqh"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Para gerar o PDF: <b>Arquivo</b>, <b>Salvar como</b> e escolha o tipo <b>PDF</b>. O .docx continua guardado para editar depois.</p><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Abrir documento existente"><p class="rotulo">Aula 03 · Arquivo</p><h2 class="titulo">Continuar de onde <span style="color:var(--magenta)">você parou</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-clock-rotate-left"></i></span><div><strong style="font-size:1.5cqw">Recentes do Word</strong><div class="lead" style="font-size:1.2cqw">Abra o Word: os últimos documentos aparecem na tela inicial.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-folder-open"></i></span><div><strong style="font-size:1.5cqw">Arquivo, Abrir</strong><div class="lead" style="font-size:1.2cqw">Procure na pasta Trabalho e clique duas vezes no arquivo.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-computer-mouse"></i></span><div><strong style="font-size:1.5cqw">Pelo Explorador</strong><div class="lead" style="font-size:1.2cqw">Win + E, pasta Trabalho, dois cliques em declaracao.docx.</div></div></div></div><div class="lista"><p class="alerta" style="margin:0"><i class="fa-solid fa-triangle-exclamation" style="color:#B26A00"></i> Fechou e o Word perguntou <b>“Salvar as alterações?”</b> — clique em <b>Salvar</b>. Em <b>Não Salvar</b>, tudo que mudou desde o último Ctrl + B se perde.</p><p class="dica" style="margin:0"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Antes de fechar, o ritual: <kbd class="kbd-inline">Ctrl</kbd> + <kbd class="kbd-inline">B</kbd> e só então o <span class="sim sim-fechar" role="img" aria-label="botão fechar vermelho"></span> vermelho do canto.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Imprimir e visualizar"><p class="rotulo">Aula 03 · Arquivo</p><h2 class="titulo">Antes de imprimir, <span style="color:var(--magenta)">olhe a prévia</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Pressione <kbd>Ctrl</kbd> + <kbd>P</kbd>: abre a tela de impressão com a <b>prévia</b> da folha.</div></div><div class="passo"><span class="num">2</span><div class="txt">Confira na prévia: <b>título, margens e assinatura</b> no lugar certo.</div></div><div class="passo"><span class="num">3</span><div class="txt">Escolha a <b>impressora</b>, as <b>páginas</b> e o número de <b>cópias</b>.</div></div><div class="passo"><span class="num">4</span><div class="txt">Clique em <b>Imprimir</b> — só depois de conferir.</div></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="nome-doc">Imprimir — declaracao.docx</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:1.4cqw;padding:2cqh 1.6cqw;align-items:start"><div style="display:flex;flex-direction:column;gap:1.2cqh"><span class="campo-faixa" style="justify-content:space-between">Impressora da sala <i class="fa-solid fa-chevron-down"></i></span><span class="campo-faixa" style="justify-content:space-between">Todas as páginas <i class="fa-solid fa-chevron-down"></i></span><span class="campo-faixa" style="justify-content:space-between">Cópias: 1 <i class="fa-solid fa-chevron-down"></i></span><span style="background:#2B579A;color:#fff;border-radius:.8cqw;padding:1.2cqh;text-align:center;font-weight:900;font-size:1.3cqw"><i class="fa-solid fa-print"></i> Imprimir</span></div><div class="folha" style="width:100%;aspect-ratio:1/1.2"><div class="doc-titulo">DECLARAÇÃO</div><div class="doc-texto">Declaramos que João Silva Santos compareceu a esta clínica…</div><div class="doc-data">Crateús – CE, 12/01/2027.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Declaração x requerimento"><p class="rotulo">Aula 03 · Documentos</p><h2 class="titulo">Um afirma, <span style="color:var(--magenta)">o outro pede</span></h2><div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:1.8cqh;justify-content:center"><table><tr><th>Documento</th><th>Para que serve</th><th>Verbo principal</th><th>Exemplo</th></tr><tr><td><b>Declaração</b></td><td>Afirmar que algo é verdade</td><td>Declaro / Declaramos</td><td>Comparecimento, residência, vínculo</td></tr><tr><td><b>Requerimento</b></td><td>Pedir algo a empresa, escola ou órgão público</td><td>Requeiro / Solicito</td><td>Histórico escolar, troca de produto</td></tr></table><p class="dica" style="margin:0"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Pergunta rápida para não confundir: você está <b>afirmando</b> ou <b>pedindo</b>? Afirmou, declaração. Pediu, requerimento.</p></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Estrutura da declaração"><p class="rotulo">Aula 03 · Documentos</p><h2 class="titulo">Toda declaração tem <span style="color:var(--magenta)">cinco partes</span></h2><div class="grade-2" style="grid-template-columns:.92fr 1.08fr"><div class="folha-grande"><div class="doc-titulo">DECLARAÇÃO DE COMPARECIMENTO</div><div class="doc-texto">Declaramos, para os devidos fins, que <b>João Silva Santos</b>, CPF nº 000.000.000-00, compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h, para realização de consulta.</div><div class="doc-texto" style="margin-top:2.4cqh">Por ser verdade, firmamos a presente declaração.</div><div class="doc-data">Crateús – CE, 12 de janeiro de 2027.</div><div class="doc-assinatura"><div class="linha-assinatura"></div>Ana Paula Lima<br>Recepção – Clínica Exemplo</div></div><div class="lista" style="gap:1.3cqh"><div class="anotacao"><span class="marcador">1</span><span><b>Título</b> — centralizado e em negrito: diz o que o documento é.</span></div><div class="anotacao"><span class="marcador">2</span><span><b>Quem declara e o que declara</b> — nome, CPF e o fato, em texto justificado.</span></div><div class="anotacao"><span class="marcador">3</span><span><b>“Por ser verdade…”</b> — a frase que confirma o compromisso.</span></div><div class="anotacao"><span class="marcador">4</span><span><b>Local e data</b> — alinhados à direita, no fim.</span></div><div class="anotacao"><span class="marcador">5</span><span><b>Assinatura</b> — linha, nome e cargo, centralizados.</span></div><p class="dica" style="margin:0"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> Nomes e CPF do modelo são <b>fictícios</b>. Na sua declaração, use dados de verdade.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Requerimento e exercício 4"><p class="rotulo">Aula 03 · Documentos</p><h2 class="titulo">Requerimento: <span style="color:var(--magenta)">pedir por escrito</span></h2><div class="grade-2" style="grid-template-columns:.92fr 1.08fr"><div class="folha-grande"><div class="doc-texto" style="text-align:left">À Direção da Escola Exemplo</div><div class="doc-titulo" style="margin-top:2.4cqh">REQUERIMENTO</div><div class="doc-texto">Eu, <b>Ana Paula Lima</b>, CPF nº 000.000.000-00, responsável pelo aluno Pedro Lima, do 6º ano B, <b>requeiro</b> a emissão do histórico escolar, para fins de transferência.</div><div class="doc-texto" style="margin-top:2.4cqh">Nestes termos, peço deferimento.</div><div class="doc-data">Crateús – CE, 12 de janeiro de 2027.</div><div class="doc-assinatura"><div class="linha-assinatura"></div>Ana Paula Lima</div></div><div class="lista"><div class="cartao"><p style="margin:0;font-weight:800;color:var(--magenta-forte);letter-spacing:.1em">EXERCÍCIO 4 · 8 MIN</p><h3 class="titulo" style="font-size:2.2cqw;margin:1cqh 0">Troca de produto com defeito</h3><p class="txt">Escreva um <b>requerimento</b> pedindo a uma loja a <b>troca de um produto com defeito</b>, seguindo o modelo ao lado: destinatário, título, pedido, “nestes termos”, data e assinatura.</p></div><p class="dica" style="margin:0"><i class="fa-regular fa-lightbulb" style="color:var(--magenta)"></i> <b>“Peço deferimento”</b> é o jeito formal de dizer: por favor, aprove o meu pedido.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Documento profissional"><p class="rotulo">Aula 03 · Documentos</p><h2 class="titulo">Só declare <span style="color:var(--magenta)">o que for verdade</span></h2><div class="grade-2"><div class="lista"><p class="alerta" style="margin:0"><i class="fa-solid fa-triangle-exclamation" style="color:#B26A00"></i> Declaração falsa pode trazer <b>problema na Justiça</b> para quem assina. Confira nome, CPF, data e horário antes de assinar.</p><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-spell-check"></i></span><div><strong style="font-size:1.5cqw">Releia antes de entregar</strong><div class="lead" style="font-size:1.2cqw">Guia Revisão, Ortografia: corrija o sublinhado vermelho.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-eye"></i></span><div><strong style="font-size:1.5cqw">Confira na prévia</strong><div class="lead" style="font-size:1.2cqw">Ctrl + P mostra a folha como ela vai sair no papel.</div></div></div></div><div class="lista"><strong style="font-size:1.4cqw"><i class="fa-solid fa-list-check" style="color:var(--magenta)"></i> Checklist do documento profissional</strong><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-font"></i></span><div><strong style="font-size:1.5cqw">Arial 12, preto</strong><div class="lead" style="font-size:1.2cqw">Título em negrito, centralizado.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-align-justify"></i></span><div><strong style="font-size:1.5cqw">Texto justificado, 1,5</strong><div class="lead" style="font-size:1.2cqw">Data à direita, assinatura centralizada.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-floppy-disk"></i></span><div><strong style="font-size:1.5cqw">Salvo com nome claro</strong><div class="lead" style="font-size:1.2cqw">declaracao.docx na pasta Trabalho; PDF para enviar.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Atalhos do Word"><p class="rotulo">Aula 03 · Atalhos</p><h2 class="titulo">Os atalhos de hoje, <span style="color:var(--magenta)">todos em português</span></h2><div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:1.8cqh;justify-content:center"><table><tr><th>Ação</th><th>Atalho</th><th>Ação</th><th>Atalho</th></tr><tr><td><b>Salvar</b></td><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td><b>Negrito</b></td><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td></tr><tr><td><b>Selecionar tudo</b></td><td><kbd>Ctrl</kbd> + <kbd>T</kbd></td><td><b>Itálico</b></td><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td></tr><tr><td><b>Desfazer</b></td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td><b>Sublinhado</b></td><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td></tr><tr><td><b>Imprimir</b></td><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td><b>Copiar / colar</b></td><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd></td></tr></table><p class="alerta" style="margin:0"><i class="fa-solid fa-triangle-exclamation" style="color:#B26A00"></i> Os dois que mais confundem: <b>salvar é Ctrl + B</b> e <b>negrito é Ctrl + N</b>. Ctrl + S sublinha; Ctrl + T seleciona tudo.</p></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Entrega da aula"><p class="rotulo">Aula 03 · Entrega</p><h2 class="titulo">Agora a entrega: <span style="color:var(--magenta)">sua declaração formatada</span></h2><div class="grade-2"><div class="passos"><div class="passo"><span class="num">1</span><div class="txt">Digite uma <b>declaração</b> seguindo o modelo: comparecimento, residência ou trabalho.</div></div><div class="passo"><span class="num">2</span><div class="txt">Formate: <b>Arial 12</b>, título <b>centralizado em negrito</b>, texto <b>justificado</b>, espaçamento <b>1,5</b> e <b>data à direita</b>.</div></div><div class="passo"><span class="num">3</span><div class="txt">Assine: linha, seu nome e, se tiver, o cargo — <b>centralizados</b>.</div></div><div class="passo"><span class="num">4</span><div class="txt">Salve como <b>declaracao</b> na pasta <b>Trabalho</b> (<kbd>Ctrl</kbd> + <kbd>B</kbd>).</div></div></div><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-align-center"></i></span><div><strong style="font-size:1.5cqw">Título centralizado</strong><div class="lead" style="font-size:1.2cqw">Em negrito, dizendo o que o documento é.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-align-justify"></i></span><div><strong style="font-size:1.5cqw">Texto justificado</strong><div class="lead" style="font-size:1.2cqw">Arial 12, espaçamento 1,5, reto dos dois lados.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-signature"></i></span><div><strong style="font-size:1.5cqw">Data e assinatura</strong><div class="lead" style="font-size:1.2cqw">Data à direita; nome sob a linha, centralizado.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-folder-open"></i></span><div><strong style="font-size:1.5cqw">Salvo na pasta certa</strong><div class="lead" style="font-size:1.2cqw">declaracao.docx na pasta Trabalho.</div></div></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Perguntas de revisão"><p class="rotulo">Aula 03 · Revisão</p><h2 class="titulo">Para fechar: <span style="color:var(--magenta)">você consegue responder?</span></h2><div class="grade-2b"><div class="cartao"><strong style="font-size:1.4cqw">1. Quando usamos o alinhamento justificado? E o centralizado?</strong><br><button class="btn revelar-resposta" style="margin-top:1cqh"><i class="fa-regular fa-eye"></i> Ver resposta</button><p class="resposta">Justificado no corpo de declarações, contratos e ofícios. Centralizado em títulos, avisos e no nome sob a assinatura.</p></div><div class="cartao"><strong style="font-size:1.4cqw">2. Qual é a diferença entre declaração e requerimento?</strong><br><button class="btn revelar-resposta" style="margin-top:1cqh"><i class="fa-regular fa-eye"></i> Ver resposta</button><p class="resposta">Declaração afirma que algo é verdade (declaro). Requerimento pede algo (requeiro, solicito).</p></div><div class="cartao"><strong style="font-size:1.4cqw">3. Por que usar o espaçamento do parágrafo em vez de apertar Enter várias vezes?</strong><br><button class="btn revelar-resposta" style="margin-top:1cqh"><i class="fa-regular fa-eye"></i> Ver resposta</button><p class="resposta">O espaçamento separa os parágrafos de forma igual e não desmancha quando o texto muda. Enter repetido vira bagunça na folha.</p></div><div class="cartao"><strong style="font-size:1.4cqw">4. No Word em português, qual atalho salva e qual deixa em negrito?</strong><br><button class="btn revelar-resposta" style="margin-top:1cqh"><i class="fa-regular fa-eye"></i> Ver resposta</button><p class="resposta">Salvar é Ctrl + B. Negrito é Ctrl + N. Ctrl + S sublinha e Ctrl + T seleciona tudo.</p></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Mini-jogo: a turma"><p class="rotulo">Aula 03 · Mini-jogo</p><h2 class="titulo jogo-titulo">Mini-jogo: <span style="color:var(--magenta)">quem lembra?</span></h2><div class="jogo-grade jogo-turma">
+<div class="jogo-coluna"><div class="jogo-passos">
+<div class="jogo-passo"><span class="num">1</span><div><strong>Escreva o nome de cada aluno</strong><div class="lead">Clique no nome e digite. São 6 vagas para a turma.</div></div></div>
+<div class="jogo-passo"><span class="num">2</span><div><strong>Marque quem faltou</strong><div class="lead">Quem faltou não precisa responder e sai da conta do consenso e do placar.</div></div></div>
+<div class="jogo-passo"><span class="num">3</span><div><strong>Registre a escolha de cada um</strong><div class="lead">Em cada pergunta, o professor clica na opção que o aluno escolheu.</div></div></div>
+</div><p class="dica" style="margin:0"><i class="fa-solid fa-lock" style="color:var(--magenta)"></i> Tudo fica só nesta tela: sem login, sem enviar nada para a internet.</p></div>
+<div class="jogo-coluna"><div class="jogo-alunos" id="jogo-alunos"></div>
+<div class="jogo-acoes"><button class="jogo-btn jogo-btn-primario" id="jogo-comecar"><i class="fa-solid fa-play"></i> Começar o jogo</button><span class="lead" style="font-size:1.1cqw" id="jogo-turma-aviso"></span></div></div>
+</div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Mini-jogo: perguntas"><p class="rotulo">Aula 03 · Mini-jogo</p><h2 class="titulo jogo-titulo" id="jogo-titulo-pergunta">Pergunta</h2><div class="jogo-grade jogo-pergunta">
+<div class="jogo-coluna">
+<div class="jogo-meta"><span class="chip" id="jogo-progresso"><i class="fa-solid fa-gamepad" style="color:var(--magenta)"></i> Pergunta 1 de 6</span><span class="chip" id="jogo-tema"></span></div>
+<div class="jogo-pergunta-texto" id="jogo-pergunta-texto"></div>
+<div class="jogo-opcoes" id="jogo-opcoes"></div>
+<div class="jogo-consenso" id="jogo-consenso" aria-live="polite"></div>
+<div class="jogo-acoes"><button class="jogo-btn jogo-btn-primario" id="jogo-revelar"><i class="fa-regular fa-eye"></i> Revelar resposta</button><button class="jogo-btn" id="jogo-proxima" hidden>Próxima pergunta <i class="fa-solid fa-arrow-right"></i></button><button class="jogo-btn" id="jogo-limpar"><i class="fa-solid fa-eraser"></i> Limpar respostas</button></div>
+</div>
+<div class="jogo-painel"><h3 class="titulo">Resposta de cada aluno</h3><p class="jogo-dica">Clique no aluno e depois na opção que ele escolheu — ou clique direto na letra ao lado do nome.</p><div id="jogo-linhas" style="display:flex;flex-direction:column;gap:1.1cqh"></div></div>
+</div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Mini-jogo: pódio"><p class="rotulo">Aula 03 · Mini-jogo</p><h2 class="titulo jogo-titulo">Pódio da turma <span style="color:var(--magenta)">— parabéns!</span></h2><div class="jogo-grade jogo-podio">
+<div class="jogo-coluna"><div class="podio" id="jogo-podio"></div>
+<div class="jogo-acoes" style="justify-content:center"><button class="jogo-btn jogo-btn-primario" id="jogo-reiniciar"><i class="fa-solid fa-rotate-left"></i> Jogar de novo</button><button class="jogo-btn" id="jogo-voltar-turma"><i class="fa-solid fa-users"></i> Ajustar a turma</button></div></div>
+<div class="jogo-painel"><h3 class="titulo">Placar final</h3><div class="placar-lista" id="jogo-placar"></div><p class="jogo-dica" id="jogo-faltaram"></p></div>
+</div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+<section class="slide" data-titulo="Fechamento"><p class="rotulo">Aula 03 · Fechamento</p><h2 class="titulo">Você escreveu, formatou — <span style="color:var(--magenta)">e entregou documento profissional</span></h2><div class="grade-2"><div class="lista"><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-file-lines"></i></span><div><strong style="font-size:1.5cqw">Declaração pronta</strong><div class="lead" style="font-size:1.2cqw">Formatada, assinada e salva na pasta Trabalho.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-keyboard"></i></span><div><strong style="font-size:1.5cqw">Atalhos em português</strong><div class="lead" style="font-size:1.2cqw">Ctrl + B salva, Ctrl + N negrito, Ctrl + T seleciona tudo.</div></div></div><div class="cartao" style="display:flex;gap:1.2cqw;align-items:center"><span class="icone"><i class="fa-solid fa-arrow-right"></i></span><div><strong style="font-size:1.5cqw">Próxima aula: Word II</strong><div class="lead" style="font-size:1.2cqw">Documento completo: imagens, cabeçalho, número de página e PDF.</div></div></div></div><div class="word-janela"><div class="word-topo"><img src="assets/logos/microsoftword.svg" alt="Logo oficial do Microsoft Word"><span class="acesso-rapido"><span title="Salvar"><i class="fa-regular fa-floppy-disk"></i></span><span title="Desfazer"><i class="fa-solid fa-rotate-left"></i></span><span title="Refazer"><i class="fa-solid fa-rotate-right"></i></span></span><span class="nome-doc">declaracao.docx — Word</span><span class="controles-janela" aria-label="Minimizar, maximizar e fechar"><span class="cj min" title="Minimizar"></span><span class="cj max" title="Maximizar"></span><span class="cj fechar" title="Fechar"></span></span></div><div class="word-guias"><span>Arquivo</span><span class="guia-ativa">Página Inicial</span><span>Inserir</span><span>Layout</span><span>Referências</span><span>Revisão</span><span>Exibir</span></div><div class="word-faixa"><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-regular fa-paste"></i></span><span class="botao-faixa"><i class="fa-solid fa-scissors"></i></span><span class="botao-faixa"><i class="fa-regular fa-copy"></i></span><span class="botao-faixa"><i class="fa-solid fa-paint-roller"></i></span></div><div class="nome-grupo">Área de Transferência</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="campo-faixa">Arial</span><span class="campo-faixa">12</span><span class="botao-faixa ativo">N</span><span class="botao-faixa" style="font-style:italic">I</span><span class="botao-faixa" style="text-decoration:underline">S</span></div><div class="nome-grupo">Fonte</div></div><div class="grupo-faixa"><div class="ferramentas"><span class="botao-faixa"><i class="fa-solid fa-align-left"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-center"></i></span><span class="botao-faixa"><i class="fa-solid fa-align-right"></i></span><span class="botao-faixa ativo"><i class="fa-solid fa-align-justify"></i></span><span class="botao-faixa"><i class="fa-solid fa-list-ul"></i></span></div><div class="nome-grupo">Parágrafo</div></div></div><div class="regua"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span></div><div class="folha-area"><div class="folha"><div class="doc-titulo">DECLARAÇÃO DE COMPARECIMENTO</div><div class="doc-texto">Declaramos, para os devidos fins, que <b>João Silva Santos</b> compareceu a esta clínica no dia 12 de janeiro de 2027, das 8h às 10h.</div><div class="doc-data">Crateús – CE, 12 de janeiro de 2027.</div><div class="doc-assinatura"><div class="linha-assinatura"></div>Ana Paula Lima<br>Recepção – Clínica Exemplo</div></div></div><div class="word-status"><span>Página 1 de 1</span><span>86 palavras</span><span class="zoom"><i class="fa-solid fa-minus"></i><span class="trilho"></span><i class="fa-solid fa-plus"></i> 100%</span></div></div></div><div class="rodape"><span class="contador"></span><div class="nav"><button class="anterior" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left"></i></button><button class="proximo" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right"></i></button></div></div></section>
+</div></main>
+<p class="creditos">Conteúdo baseado na apostila Focar Lab (Aula 3, p. 24–28) · Logo oficial do Microsoft Word via Wikimedia Commons, marca da Microsoft · Tela do Word e folha da declaração desenhadas para a aula, em português, com nomes fictícios · Fonte: Inter, com Arial de reserva · Ícones: Font Awesome</p>
+<div id="indice" role="dialog" aria-label="Índice da aula"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="titulo" style="font-size:2rem;margin:0">Índice da Aula 03</h2><button class="btn" id="fechar-indice"><i class="fa-solid fa-xmark"></i> Fechar</button></div><div class="itens" id="indice-itens"></div></div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let atual=0;
+  const progresso=document.getElementById('progresso');
+  const palco=document.getElementById('palco');
+  function mostrar(n){
+    atual=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>s.classList.toggle('ativo',i===atual));
+    progresso.style.width=((atual+1)/slides.length*100)+'%';
+    document.querySelectorAll('.contador').forEach(c=>c.textContent='Slide '+(atual+1)+' de '+slides.length+' · '+slides[atual].dataset.titulo);
+    history.replaceState(null,'','#slide-'+(atual+1));
+  }
+  document.querySelectorAll('.proximo').forEach(b=>b.addEventListener('click',()=>mostrar(atual+1)));
+  document.querySelectorAll('.anterior').forEach(b=>b.addEventListener('click',()=>mostrar(atual-1)));
+  const indice=document.getElementById('indice');
+  const itens=document.getElementById('indice-itens');
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.titulo;b.addEventListener('click',()=>{indice.classList.remove('aberto');mostrar(i);});itens.appendChild(b);});
+  document.getElementById('btn-indice').addEventListener('click',()=>indice.classList.add('aberto'));
+  document.getElementById('fechar-indice').addEventListener('click',()=>indice.classList.remove('aberto'));
+  document.getElementById('btn-imprimir').addEventListener('click',()=>window.print());
+  document.querySelectorAll('.revelar-resposta').forEach(b=>b.addEventListener('click',()=>{
+    const r=b.parentElement.querySelector('.resposta');const aberta=r.classList.toggle('aberta');
+    b.innerHTML=aberta?'<i class="fa-regular fa-eye-slash"></i> Esconder resposta':'<i class="fa-regular fa-eye"></i> Ver resposta';
+  }));
+  /* ===== mini-jogo final: registro por aluno, consenso e placar (tudo local) ===== */
+  const perguntasJogo=[
+    {tema:'Salvar',pergunta:'No Word em português, qual atalho salva o documento?',opcoes:['Ctrl + S','Ctrl + B','Ctrl + N','Ctrl + T'],correta:1,explicacao:'Salvar é Ctrl + B. Ctrl + S, no Word em português, sublinha o texto.'},
+    {tema:'Negrito',pergunta:'Qual atalho deixa o título em negrito?',opcoes:['Ctrl + B','Ctrl + I','Ctrl + N','Ctrl + Z'],correta:2,explicacao:'Negrito é Ctrl + N — de Negrito. Selecione o título antes de apertar.'},
+    {tema:'Selecionar',pergunta:'Para selecionar o documento inteiro de uma vez…',opcoes:['Ctrl + T','Ctrl + A','Três cliques','Ctrl + P'],correta:0,explicacao:'Ctrl + T seleciona tudo. Dois cliques pegam uma palavra; três cliques, o parágrafo.'},
+    {tema:'Alinhamento',pergunta:'O corpo de uma declaração fica melhor…',opcoes:['Centralizado','À direita','Justificado, reto dos dois lados','Em negrito'],correta:2,explicacao:'Justificado no corpo; centralizado no título e na assinatura; data à direita.'},
+    {tema:'Arquivos',pergunta:'Você vai enviar a declaração por e-mail. Qual arquivo mandar?',opcoes:['declaracao.docx, para editarem','declaracao.pdf, fechado e igual em qualquer aparelho','Uma foto da tela','Nenhum, só o nome do arquivo'],correta:1,explicacao:'PDF para enviar e imprimir, sem desmanchar. O .docx fica guardado para editar depois.'},
+    {tema:'Desfazer',pergunta:'Apagou um parágrafo sem querer. E agora?',opcoes:['Digite tudo de novo','Feche sem salvar','Ctrl + Z desfaz e o parágrafo volta','Ctrl + P imprime o que sobrou'],correta:2,explicacao:'Ctrl + Z desfaz a última ação. E Ctrl + B a cada parágrafo protege o resto.'}
+  ];
+  const letrasJogo=['A','B','C','D'];
+  const alunosJogo=Array.from({length:6},(_,i)=>({nome:'Aluno '+(i+1),presente:true,pontos:0}));
+  let perguntaAtual=0,respostasJogo=Array(6).fill(null),reveladaJogo=false,selecionadoJogo=0;
+  const idxTurma=slides.findIndex(s=>s.dataset.titulo==='Mini-jogo: a turma');
+  const idxPerguntas=slides.findIndex(s=>s.dataset.titulo==='Mini-jogo: perguntas');
+  const idxPodio=slides.findIndex(s=>s.dataset.titulo==='Mini-jogo: pódio');
+  const elJogo=id=>document.getElementById(id);
+  const escaparJogo=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const primeiroNomeJogo=n=>(String(n).trim().split(/\s+/)[0]||'Aluno');
+  const presentesJogo=()=>alunosJogo.map((a,i)=>i).filter(i=>alunosJogo[i].presente);
+  function proximoSemRespostaJogo(depoisDe){
+    const ordem=[...Array(6).keys()];
+    const fila=depoisDe==null?ordem:[...ordem.slice(depoisDe+1),...ordem.slice(0,depoisDe+1)];
+    const achado=fila.find(i=>alunosJogo[i].presente&&respostasJogo[i]===null);
+    return achado===undefined?null:achado;
+  }
+  function analisarJogo(){
+    const presentes=presentesJogo();
+    const respondentes=presentes.filter(i=>typeof respostasJogo[i]==='number');
+    const passaram=presentes.filter(i=>respostasJogo[i]==='passou');
+    const pendentes=presentes.filter(i=>respostasJogo[i]===null);
+    const distribuicao=[0,0,0,0];
+    respondentes.forEach(i=>distribuicao[respostasJogo[i]]++);
+    const escolhidas=distribuicao.map((n,i)=>n>0?i:null).filter(i=>i!==null);
+    return{presentes,respondentes,passaram,pendentes,distribuicao,
+      consenso:pendentes.length===0&&respondentes.length>0&&escolhidas.length===1?escolhidas[0]:null,
+      distTexto:escolhidas.map(i=>letrasJogo[i]+': '+distribuicao[i]).join(' · ')};
+  }
+  function registrarJogo(aluno,valor){
+    if(reveladaJogo||!alunosJogo[aluno].presente)return;
+    respostasJogo[aluno]=valor;
+    selecionadoJogo=proximoSemRespostaJogo(aluno);
+    atualizarJogo();
+  }
+  function renderTurmaJogo(){
+    const caixa=elJogo('jogo-alunos');caixa.innerHTML='';
+    alunosJogo.forEach((aluno,i)=>{
+      const card=document.createElement('div');
+      card.className='jogo-aluno'+(aluno.presente?'':' faltou');
+      card.innerHTML='<div class="jogo-aluno-topo"><span class="jogo-avatar"><i class="fa-solid fa-user"></i></span>'+
+        '<input class="jogo-nome" type="text" maxlength="24" aria-label="Nome do aluno '+(i+1)+'"></div>'+
+        '<button class="jogo-presenca" aria-pressed="'+aluno.presente+'"><i class="fa-solid '+(aluno.presente?'fa-check':'fa-user-xmark')+'"></i> '+(aluno.presente?'Presente':'Faltou')+'</button>';
+      const campo=card.querySelector('.jogo-nome');
+      campo.value=aluno.nome;
+      campo.addEventListener('input',()=>{aluno.nome=campo.value;atualizarJogo();});
+      campo.addEventListener('blur',()=>{if(!campo.value.trim()){aluno.nome='Aluno '+(i+1);campo.value=aluno.nome;atualizarJogo();}});
+      card.querySelector('.jogo-presenca').addEventListener('click',e=>{
+        aluno.presente=!aluno.presente;
+        if(!aluno.presente){respostasJogo[i]=null;if(selecionadoJogo===i)selecionadoJogo=proximoSemRespostaJogo(i);}
+        else if(selecionadoJogo===null)selecionadoJogo=i;
+        e.currentTarget.blur();renderTurmaJogo();atualizarJogo();
+      });
+      caixa.appendChild(card);
+    });
+    const presentes=presentesJogo().length;
+    elJogo('jogo-comecar').disabled=presentes===0;
+    elJogo('jogo-turma-aviso').textContent=presentes===0?'Marque pelo menos um aluno presente para começar.':
+      presentes+(presentes===1?' aluno presente':' alunos presentes')+(presentes<6?' · '+(6-presentes)+' faltou/faltaram (fora da conta)':'');
+  }
+  function renderPerguntaJogo(){
+    const p=perguntasJogo[perguntaAtual],analise=analisarJogo();
+    elJogo('jogo-titulo-pergunta').innerHTML='Pergunta '+(perguntaAtual+1)+' <span style="color:var(--magenta)">de '+perguntasJogo.length+'</span>';
+    elJogo('jogo-progresso').innerHTML='<i class="fa-solid fa-gamepad" style="color:var(--magenta)"></i> Pergunta '+(perguntaAtual+1)+' de '+perguntasJogo.length;
+    elJogo('jogo-tema').textContent=p.tema;
+    elJogo('jogo-pergunta-texto').textContent=p.pergunta;
+    const caixa=elJogo('jogo-opcoes');caixa.innerHTML='';
+    p.opcoes.forEach((texto,i)=>{
+      const quem=analise.respondentes.filter(a=>respostasJogo[a]===i);
+      const btn=document.createElement('button');
+      btn.className='jogo-opcao'+(reveladaJogo&&i===p.correta?' correta':reveladaJogo&&quem.length>0?' errada':'');
+      btn.disabled=reveladaJogo;
+      btn.innerHTML='<span class="jogo-letra">'+letrasJogo[i]+'</span><span class="jogo-opcao-texto">'+escaparJogo(texto)+'</span>'+
+        '<span class="jogo-votos"><span class="jogo-votos-num"'+(quem.length===0?' style="opacity:.35"':'')+'>'+quem.length+'</span>'+
+        (quem.length?'<span class="jogo-votos-nomes">'+quem.map(a=>escaparJogo(primeiroNomeJogo(alunosJogo[a].nome))).join(', ')+'</span>':'')+
+        (reveladaJogo&&i===p.correta?'<span class="jogo-resultado acertou"><i class="fa-solid fa-circle-check"></i> certa</span>':'')+'</span>';
+      btn.addEventListener('click',e=>{
+        let alvo=selecionadoJogo;
+        if(alvo===null||!alunosJogo[alvo].presente)alvo=proximoSemRespostaJogo(null);
+        if(alvo!==null)registrarJogo(alvo,i);
+        e.currentTarget.blur();
+      });
+      caixa.appendChild(btn);
+    });
+  }
+  function renderLinhasJogo(){
+    const p=perguntasJogo[perguntaAtual],caixa=elJogo('jogo-linhas');caixa.innerHTML='';
+    alunosJogo.forEach((aluno,i)=>{
+      const r=respostasJogo[i];
+      let status,result='';
+      if(!aluno.presente)status='Faltou — fora da conta';
+      else if(reveladaJogo&&typeof r==='number'&&r===p.correta){status='Escolheu '+letrasJogo[r];result='<span class="jogo-resultado acertou"><i class="fa-solid fa-circle-check"></i> acertou</span>';}
+      else if(reveladaJogo&&typeof r==='number'){status='Escolheu '+letrasJogo[r];result='<span class="jogo-resultado errou"><i class="fa-solid fa-circle-xmark"></i> errou</span>';}
+      else if(r==='passou')status='Passou esta pergunta';
+      else if(typeof r==='number')status='Escolheu '+letrasJogo[r];
+      else status=i===selecionadoJogo?'Vez de responder':'Aguardando resposta';
+      const linha=document.createElement('div');
+      linha.className='jogo-linha'+(!aluno.presente?' faltou':i===selecionadoJogo&&!reveladaJogo?' selecionado':'');
+      linha.innerHTML='<span class="jogo-linha-nome">'+escaparJogo(aluno.nome.trim()||('Aluno '+(i+1)))+'<small>'+status+'</small></span>'+
+        '<span class="jogo-pontos">'+aluno.pontos+(aluno.pontos===1?' pt':' pts')+'</span>'+result+
+        '<span class="jogo-letras">'+letrasJogo.map((l,j)=>'<button class="jogo-letra-btn'+(r===j?' escolhida':'')+'" data-opcao="'+j+'" aria-label="'+escaparJogo(primeiroNomeJogo(aluno.nome))+' escolheu '+l+'"'+(!aluno.presente||reveladaJogo?' disabled':'')+'>'+l+'</button>').join('')+
+        '<button class="jogo-letra-btn jogo-passar'+(r==='passou'?' escolhida':'')+'" data-opcao="passou"'+(!aluno.presente||reveladaJogo?' disabled':'')+'>Passar</button></span>';
+      linha.addEventListener('click',()=>{if(aluno.presente&&!reveladaJogo){selecionadoJogo=i;atualizarJogo();}});
+      linha.querySelectorAll('.jogo-letra-btn').forEach(b=>b.addEventListener('click',e=>{
+        e.stopPropagation();
+        registrarJogo(i,b.dataset.opcao==='passou'?'passou':Number(b.dataset.opcao));
+        e.currentTarget.blur();
+      }));
+      caixa.appendChild(linha);
+    });
+  }
+  function renderConsensoJogo(){
+    const p=perguntasJogo[perguntaAtual],a=analisarJogo(),caixa=elJogo('jogo-consenso');
+    const notaPassou=a.passaram.length?' ('+a.passaram.length+(a.passaram.length===1?' passou':' passaram')+')':'';
+    let classe='',icone='fa-hourglass-half',texto='';
+    if(a.presentes.length===0){icone='fa-users';texto='Nenhum aluno presente. Volte ao slide da turma e marque quem veio.';}
+    else if(reveladaJogo){
+      const certa='Resposta certa: <b>'+letrasJogo[p.correta]+'</b>. '+escaparJogo(p.explicacao);
+      if(a.consenso===p.correta){classe='com-consenso';icone='fa-people-group';texto='<b>Consenso e acerto da turma!</b> Todos escolheram '+letrasJogo[p.correta]+notaPassou+'. '+certa;}
+      else if(a.consenso!==null){classe='sem-consenso';icone='fa-people-group';texto='<b>Houve consenso em '+letrasJogo[a.consenso]+', mas não era essa.</b>'+notaPassou+' '+certa;}
+      else if(a.respondentes.length===0){classe='sem-consenso';icone='fa-comment';texto='<b>Ninguém respondeu nesta pergunta.</b> '+certa;}
+      else{classe='sem-consenso';icone='fa-comments';texto='<b>Sem consenso:</b> '+a.distTexto+notaPassou+'. '+certa;}
+    }
+    else if(a.pendentes.length>0){
+      texto='<b>Faltam '+a.pendentes.length+(a.pendentes.length===1?' resposta':' respostas')+'.</b>'+
+        (a.respondentes.length?' Até agora — '+a.distTexto+'.':'')+notaPassou;
+    }
+    else if(a.respondentes.length===0){classe='sem-consenso';icone='fa-comment';texto='<b>Ninguém respondeu.</b> Podem revelar a resposta e conversar sobre ela.';}
+    else if(a.consenso!==null){classe='com-consenso';icone='fa-people-group';texto='<b>Consenso da turma:</b> todos escolheram <b>'+letrasJogo[a.consenso]+'</b>'+notaPassou+'. Será que acertaram?';}
+    else{classe='sem-consenso';icone='fa-comments';texto='<b>Sem consenso:</b> '+a.distTexto+notaPassou+'. Conversem: por que cada um escolheu essa opção?';}
+    caixa.className='jogo-consenso '+classe;
+    caixa.innerHTML='<i class="fa-solid '+icone+'"></i><span>'+texto+'</span>';
+    elJogo('jogo-revelar').disabled=reveladaJogo||a.presentes.length===0||a.pendentes.length>0;
+    elJogo('jogo-revelar').hidden=reveladaJogo;
+    elJogo('jogo-limpar').disabled=reveladaJogo||a.respondentes.length+a.passaram.length===0;
+    const proxima=elJogo('jogo-proxima');
+    proxima.hidden=!reveladaJogo;
+    proxima.innerHTML=perguntaAtual<perguntasJogo.length-1?'Próxima pergunta <i class="fa-solid fa-arrow-right"></i>':'Ver o pódio <i class="fa-solid fa-trophy"></i>';
+  }
+  function renderPodioJogo(){
+    const ordenados=presentesJogo().map(i=>alunosJogo[i]).sort((x,y)=>y.pontos-x.pontos||x.nome.localeCompare(y.nome,'pt-BR'));
+    const posicao=aluno=>1+ordenados.filter(o=>o.pontos>aluno.pontos).length;
+    const topo=ordenados.slice(0,3);
+    const ordemVisual=[topo[1],topo[0],topo[2]].filter(Boolean);
+    const alturas={1:'23cqh',2:'15cqh',3:'11cqh'},cores={1:'#F2A007',2:'var(--magenta)',3:'var(--magenta-forte)'};
+    elJogo('jogo-podio').innerHTML=ordenados.length?ordemVisual.map(aluno=>{
+      const pos=posicao(aluno);
+      return '<div class="podio-lugar">'+(pos===1?'<i class="fa-solid fa-medal podio-medalha"></i>':'<span style="font-size:2.6cqw;color:var(--borda)"><i class="fa-solid fa-star"></i></span>')+
+        '<div class="podio-nome">'+escaparJogo(aluno.nome.trim()||'Aluno')+'</div><div class="podio-pontos">'+aluno.pontos+' de '+perguntasJogo.length+' pontos</div>'+
+        '<div class="podio-bloco" style="height:'+alturas[Math.min(pos,3)]+';background:'+cores[Math.min(pos,3)]+'">'+pos+'º</div></div>';
+    }).join(''):'<p class="lead">Nenhum aluno presente para o pódio.</p>';
+    elJogo('jogo-placar').innerHTML=ordenados.length?ordenados.map(aluno=>
+      '<div class="placar-linha"><span class="pos">'+posicao(aluno)+'º</span><span class="nome">'+escaparJogo(aluno.nome.trim()||'Aluno')+'</span><span>'+aluno.pontos+(aluno.pontos===1?' ponto':' pontos')+'</span></div>'
+    ).join(''):'<p class="lead" style="font-size:1.15cqw">Sem placar: ninguém estava presente.</p>';
+    const faltaram=alunosJogo.filter(a=>!a.presente).map(a=>a.nome.trim()||'Aluno');
+    elJogo('jogo-faltaram').textContent=faltaram.length?'Faltaram (fora do placar): '+faltaram.join(', ')+'.':'Ninguém faltou: a turma toda jogou.';
+  }
+  function atualizarJogo(){renderPerguntaJogo();renderLinhasJogo();renderConsensoJogo();renderPodioJogo();}
+  function novaPerguntaJogo(){respostasJogo=Array(6).fill(null);reveladaJogo=false;selecionadoJogo=proximoSemRespostaJogo(null);atualizarJogo();}
+  elJogo('jogo-comecar').addEventListener('click',e=>{e.currentTarget.blur();if(selecionadoJogo===null)selecionadoJogo=proximoSemRespostaJogo(null);atualizarJogo();mostrar(idxPerguntas);});
+  elJogo('jogo-revelar').addEventListener('click',e=>{
+    if(reveladaJogo)return;
+    reveladaJogo=true;
+    const p=perguntasJogo[perguntaAtual];
+    presentesJogo().forEach(i=>{if(respostasJogo[i]===p.correta)alunosJogo[i].pontos++;});
+    e.currentTarget.blur();atualizarJogo();
+  });
+  elJogo('jogo-limpar').addEventListener('click',e=>{e.currentTarget.blur();novaPerguntaJogo();});
+  elJogo('jogo-proxima').addEventListener('click',e=>{
+    e.currentTarget.blur();
+    if(perguntaAtual<perguntasJogo.length-1){perguntaAtual++;novaPerguntaJogo();}
+    else{renderPodioJogo();mostrar(idxPodio);}
+  });
+  elJogo('jogo-reiniciar').addEventListener('click',e=>{
+    e.currentTarget.blur();
+    alunosJogo.forEach(a=>a.pontos=0);perguntaAtual=0;novaPerguntaJogo();mostrar(idxPerguntas);
+  });
+  elJogo('jogo-voltar-turma').addEventListener('click',e=>{e.currentTarget.blur();renderTurmaJogo();mostrar(idxTurma);});
+  renderTurmaJogo();novaPerguntaJogo();
+
+  document.getElementById('btn-tela-cheia').addEventListener('click',()=>{
+    if(document.fullscreenElement){document.exitFullscreen();}
+    else if(palco.requestFullscreen){palco.requestFullscreen();}
+  });
+  document.addEventListener('keydown',e=>{
+    const alvo=e.target;
+    if(alvo.closest&&alvo.closest('input,textarea,select,[contenteditable]'))return;
+    if((e.key===' '||e.key==='Enter')&&alvo.closest&&alvo.closest('button,a'))return;
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();mostrar(atual+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();mostrar(atual-1);}
+    else if(e.key==='Home'){mostrar(0);}
+    else if(e.key==='End'){mostrar(slides.length-1);}
+    else if(e.key.toLowerCase()==='i'){indice.classList.toggle('aberto');}
+    else if(e.key==='Escape'){indice.classList.remove('aberto');}
+  });
+  let toqueX=null;
+  palco.addEventListener('touchstart',e=>{
+    toqueX=(e.target.closest&&e.target.closest('button,input,a,textarea,select'))?null:e.changedTouches[0].clientX;
+  },{passive:true});
+  palco.addEventListener('touchend',e=>{
+    if(toqueX===null)return;
+    const dx=e.changedTouches[0].clientX-toqueX;
+    if(dx<-40)mostrar(atual+1);else if(dx>40)mostrar(atual-1);
+    toqueX=null;
+  },{passive:true});
+  const inicial=parseInt((location.hash.match(/slide-(\d+)/)||[])[1],10);
+  mostrar(isNaN(inicial)?0:inicial-1);
+</script>
+</body>
+</html>
