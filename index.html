@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informática Básica — Aulas</title>
+<meta name="description" content="Aulas de Informática Básica: escolha a aula do dia, apresente em tela cheia e pratique com a turma.">
+<link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+<style>
+  @font-face{font-family:Inter;src:url(assets/fontes/inter-latin-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Inter;src:url(assets/fontes/inter-latin-ext-wght-normal.woff2) format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  :root{--fundo:#FFF5F8;--magenta:#E91E63;--magenta-forte:#C2185B;--vinho:#4A1028;--borda:#F6C6D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--vinho);font-family:Inter,Arial,Helvetica,sans-serif}
+  .titulo{font-weight:900;letter-spacing:-.02em}
+  header{border-bottom:1px solid var(--borda);background:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  .barra{display:flex;align-items:center;gap:.7rem;padding:.8rem 0}
+  .icone{width:2.6rem;height:2.6rem;border-radius:.75rem;background:var(--magenta);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none}
+  .hero{padding:2.6rem 0 1.6rem}
+  .rotulo{display:flex;align-items:center;gap:.7rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-forte)}
+  .rotulo::after{content:"";flex:1;height:2px;background:var(--borda)}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;margin:.8rem 0}
+  .lead{font-size:1.1rem;line-height:1.55;color:rgba(74,16,40,.78);max-width:44rem}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;padding:1.2rem 0 3rem}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:1.25rem;overflow:hidden;display:flex;flex-direction:column}
+  .card .capa{aspect-ratio:16/8.5;position:relative;background:var(--fundo)}
+  .card .capa img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .desenho{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4.2rem;color:var(--magenta)}
+  .selo{position:absolute;top:.8rem;left:.8rem;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:.3rem .8rem;font-weight:800;font-size:.8rem}
+  .selo.em-breve{color:rgba(74,16,40,.6)}
+  .corpo{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+  .numero{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-forte);margin:0}
+  h2{font-size:1.45rem;line-height:1.2;margin:.4rem 0 .6rem}
+  .entrega{color:rgba(74,16,40,.78);line-height:1.5;margin:0;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--fundo);border:1px solid var(--borda);border-radius:999px;padding:.35rem .8rem;font-weight:700;font-size:.85rem}
+  .chip i{color:var(--magenta)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:1px solid var(--borda);background:#fff;color:var(--vinho);font-weight:800;border-radius:999px;padding:.75rem 1.3rem;text-decoration:none;font-size:1rem}
+  .btn-primario{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .btn-primario:hover{background:var(--magenta-forte)}
+  .btn[aria-disabled="true"]{color:rgba(74,16,40,.45);cursor:default}
+  footer{border-top:1px solid var(--borda);padding:1.4rem 0 2rem;color:rgba(74,16,40,.65);font-size:.9rem}
+  @media (max-width:960px){.grade{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.grade{grid-template-columns:1fr}.hero{padding-top:1.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap barra">
+  <span class="icone"><i class="fa-solid fa-computer"></i></span>
+  <div><strong class="titulo" style="font-size:1.2rem">Informática Básica</strong>
+  <div style="font-size:.85rem;color:rgba(74,16,40,.65)">Do primeiro clique ao controle do sistema</div></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="rotulo">Curso · 9 aulas · 1h30 cada</p>
+    <h1 class="titulo">Escolha a aula do dia<br>e <span style="color:var(--magenta)">comece a apresentar</span></h1>
+    <p class="lead">Clique em uma aula para abrir os slides. Dentro da aula, use <strong>Apresentar em tela cheia</strong>, avance com as setas do teclado e clique nas fotos para ampliar. Cada aula termina com uma entrega pronta.</p>
+  </section>
+
+  <section class="grade" aria-label="Aulas do curso">
+    <article class="card">
+      <div class="capa"><img src="assets/img/capa-sala-informatica.jpg" alt="Alunos trabalhando juntos em computadores em uma sala de informática"><span class="selo">Disponível</span></div>
+      <div class="corpo"><p class="numero">Aula 01</p><h2 class="titulo">Arquivos, pastas e atalhos</h2>
+      <p class="entrega"><strong>Entrega:</strong> pasta pessoal organizada com subpastas.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span><span class="chip"><i class="fa-solid fa-layer-group"></i> 29 slides</span></div>
+      <a class="btn btn-primario" href="aula-01.html"><i class="fa-solid fa-play"></i> Abrir aula</a></div>
+    </article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-globe"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 02</p><h2 class="titulo">Internet e pesquisa</h2>
+      <p class="entrega"><strong>Entrega:</strong> barra de favoritos montada + meta de digitação.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-file-word"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 03</p><h2 class="titulo">Word I: documento profissional</h2>
+      <p class="entrega"><strong>Entrega:</strong> declaração formatada.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-file-lines"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 04</p><h2 class="titulo">Word II: documento completo</h2>
+      <p class="entrega"><strong>Entrega:</strong> documento formatado e salvo em PDF.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-file-powerpoint"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 05</p><h2 class="titulo">PowerPoint: apresentação</h2>
+      <p class="entrega"><strong>Entrega:</strong> apresentação formatada.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-file-excel"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 06</p><h2 class="titulo">Excel I: planilha de controle</h2>
+      <p class="entrega"><strong>Entrega:</strong> planilha de caixa da semana.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-calculator"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 07</p><h2 class="titulo">Excel II: fórmulas do dia a dia</h2>
+      <p class="entrega"><strong>Entrega:</strong> orçamento com desconto impresso em PDF.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-envelope"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 08</p><h2 class="titulo">Conta Google, e-mail e nuvem</h2>
+      <p class="entrega"><strong>Entrega:</strong> e-mail ativo e primeiro arquivo compartilhado.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+
+    <article class="card"><div class="capa"><div class="desenho"><i class="fa-solid fa-id-card"></i></div><span class="selo em-breve">Em breve</span></div>
+      <div class="corpo"><p class="numero">Aula 09</p><h2 class="titulo">Criação do currículo</h2>
+      <p class="entrega"><strong>Entrega:</strong> currículo pronto em PDF e impresso.</p>
+      <div class="meta"><span class="chip"><i class="fa-regular fa-clock"></i> 1h30</span></div>
+      <span class="btn" aria-disabled="true"><i class="fa-regular fa-clock"></i> Em breve</span></div></article>
+  </section>
+</main>
+
+<footer><div class="wrap">Conteúdo baseado na apostila Focar Lab · Fonte: Inter, com Arial de reserva · Ícones: Font Awesome · Foto da Aula 01: Pexels</div></footer>
+</body>
+</html>
